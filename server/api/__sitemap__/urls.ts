@@ -13,10 +13,15 @@ export default defineSitemapEventHandler(async () => {
     filter_query: { component: { not_in: 'Settings,Stage,ProSpeaker' } }
   })
 
-  return stories.map(story => ({
-    loc: story.path || `/${story.full_slug}`,
-    lastmod: story.published_at,
-    // Adds the URL in every language, with its hreflang alternatives
-    _i18nTransform: true
-  }))
+  return stories
+    .filter(story => !isEmptyPage(story.content))
+    .flatMap((story) => {
+      const path = (story.path || `/${story.full_slug}`).replace(/\/+$/, '')
+
+      // The module adds the hreflang alternatives between these URLs
+      return getAvailableLocales(story.content).map((locale: string) => ({
+        loc: (locale === DEFAULT_LOCALE ? path : `/${locale}${path}`) || '/',
+        lastmod: story.published_at
+      }))
+    })
 })

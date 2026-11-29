@@ -1,5 +1,9 @@
 <script setup>
-const props = defineProps({ blok: Object })
+const props = defineProps({
+  blok: Object,
+  // For pages that have their own h1
+  titleTag: { type: String, default: 'h1' }
+})
 const { tr } = useTranslated()
 const img = useImage()
 const backgroundStyle = computed(() => {
@@ -26,7 +30,7 @@ const tag = computed(() => {
         'has-background': !!blok.background?.filename
       }
     ]">
-      <h1 class="hyphens-auto">
+      <Component :is="titleTag" class="page-header-title hyphens-auto">
         <Component
           :is="tag"
           :class="['headline-inner', { 'pill p-4': blok.pill }]"
@@ -35,7 +39,7 @@ const tag = computed(() => {
           <ShapesGate v-if="blok.shape" :shape="blok.shape" class="icon" />
           <span class="headline-text compensate">{{ tr(blok, 'title') }}</span>
         </Component>
-      </h1>
+      </Component>
     </div>
     <div
       v-if="backgroundStyle"
@@ -53,7 +57,7 @@ const tag = computed(() => {
   max-height: 500px;
   align-items: flex-end;
 
-  h1 {
+  .page-header-title {
     position: relative;
     font-size: var(--text-4xl);
     font-family: var(--font-heavy);
@@ -106,7 +110,7 @@ const tag = computed(() => {
   }
 
   .has-background {
-    h1 {
+    .page-header-title {
       margin-block-end: 0;
     }
   }
@@ -114,7 +118,7 @@ const tag = computed(() => {
 
 @media (max-width: 767px) {
   .page-header {
-    h1 {
+    .page-header-title {
       font-size: var(--text-3xl);
     }
   }

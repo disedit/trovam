@@ -14,6 +14,8 @@ defineProps({
 
 const { internalLink } = useLinks()
 const { locale, locales } = useI18n()
+const seo = useSeoState()
+const availableLocales = computed(() => locales.value.filter(lang => seo.value.locales.includes(lang.code)))
 const switchLocalePath = useSwitchLocalePath()
 
 /* Menu toggler */
@@ -118,7 +120,7 @@ function onLeaveCancelled() {
       >
         <div class="overflow-clip">
           <ul class="language-options animate" aria-label="Idiomes / Languages">
-            <li v-for="lang in locales" :key="lang.code">
+            <li v-for="lang in availableLocales" :key="lang.code">
               <NuxtLink
                 :to="switchLocalePath(lang.code)"
                 :class="{ 'active': locale === lang.code }"

@@ -10,10 +10,13 @@ export default {
     area_pro: "Àrea Pro",
   },
   venue: {
+    title: "Espais",
     stages: "Escenaris",
     address: "Adreça",
   },
   news: {
+    page: "Pàgina {page}",
+    pagination: "Pàgines de notícies",
     title: "Notícies",
     all: "Més notícies",
   },
@@ -43,5 +46,18 @@ export default {
     policy: "Al carregar el vídeo, acceptes la",
     youtube_policy: "política de privacitat de Google",
     vimeo_policy: "política de privacitat de Vimeo",
+  },
+  error: {
+    not_found: "No hem trobat la pàgina",
+    generic: "Hi ha hagut un error",
+    home: "Pàgina principal",
+    info: "Informació útil",
+  },
+  seo: {
+    home: "Fira Trovam, la Fira Valenciana de la Música: concerts, programació professional i notícies.",
+    artist: "{name} a la Fira Trovam {year}, la Fira Valenciana de la Música.",
+    venue: "{name}, espai de la Fira Trovam.",
+    edition: "{name}: Fira Trovam {year}, la Fira Valenciana de la Música.",
+    page: "{name}: Fira Trovam, la Fira Valenciana de la Música.",
   },
 };

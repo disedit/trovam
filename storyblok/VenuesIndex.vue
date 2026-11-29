@@ -4,6 +4,7 @@ const { random } = useUtils()
 
 /* Load relations */
 const { tr } = useTranslated()
+const { internalLink } = useLinks()
 const version = useEnvironment()
 const storyblokApi = useStoryblokApi()
 const { data: venues } = await useAsyncData(
@@ -44,7 +45,7 @@ const rotate = useState(`venues-rotate`, () => {
           '--rotate': `${rotate[v]}deg`
         }"
       >
-        <NuxtLink :to="`/${venue.full_slug}`">
+        <NuxtLink :to="internalLink(venue.full_slug)">
           <div v-if="venue.content.picture?.filename" class="venue-picture">
             <NuxtImg
               :src="venue.content.picture.filename"

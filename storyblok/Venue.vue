@@ -56,6 +56,7 @@ const backgroundStyle = computed(() => {
         title: tr(parent.content.body[0], 'title'),
         link: internalLink(`/${parent.full_slug}`)
       }"
+      title-tag="p"
       class="relative z-10 -mt-[100vh]"
     />
     <div class="container container-sm padded relative z-10">
@@ -66,15 +67,16 @@ const backgroundStyle = computed(() => {
             :alt="`Foto de ${blok.name}`"
             sizes="100vw md:800px"
           />
-          <h2>{{ tr(blok, 'name') }}</h2>
+          <h1>{{ tr(blok, 'name') }}</h1>
         </div>
+        <h1 v-else>{{ tr(blok, 'name') }}</h1>
         <div class="venue-stages my-4">
-          <h3>{{ $t('venue.stages') }}</h3>
+          <h2>{{ $t('venue.stages') }}</h2>
           <LegosStageList :stages="stages.data.stories" />
         </div>
         <hr />
         <div v-if="blok.address" class="venue-address my-4">
-          <h3>{{ $t('venue.address') }}</h3>
+          <h2>{{ $t('venue.address') }}</h2>
           <address>{{ blok.address }}</address>
         </div>
         <div v-if="blok.map" class="venue-map" v-html="blok.map" />
@@ -87,7 +89,7 @@ const backgroundStyle = computed(() => {
 .venue {
   position: relative;
 
-  h3 {
+  h2 {
     font-family: var(--font-base);
     font-weight: bold;
     margin-bottom: var(--spacer-2);
@@ -112,10 +114,13 @@ const backgroundStyle = computed(() => {
   padding: var(--site-padding);
   margin-bottom: 5rem;
 
-  h2 {
+  h1 {
     font-size: var(--text-xl);
     font-weight: bold;
     line-height: 1;
+  }
+
+  .venue-picture h1 {
     position: absolute;
     top: calc(var(--spacer-4) * -1);
     left: calc(var(--spacer-4) * -1);

@@ -1,5 +1,7 @@
 <script setup>
 const { locale, locales } = useI18n()
+const seo = useSeoState()
+const availableLocales = computed(() => locales.value.filter(lang => seo.value.locales.includes(lang.code)))
 const switchLocalePath = useSwitchLocalePath()
 const abbrs = {
   ca: 'VAL',
@@ -15,7 +17,7 @@ const abbrs = {
       <Icon name="ic:outline-keyboard-arrow-down" />
     </button>
     <ul class="language-options" aria-label="Idiomes / Languages">
-      <li v-for="lang in locales" :key="lang.code">
+      <li v-for="lang in availableLocales" :key="lang.code">
         <NuxtLink
           :to="switchLocalePath(lang.code)"
           :class="{ 'active': locale === lang.code }"

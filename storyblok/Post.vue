@@ -13,7 +13,7 @@ const { tr } = useTranslated()
         <ShapesShape3 />
         <span class="compensate">{{ $t('news.title') }}</span>
       </NuxtLink>
-      <time class="article-date" :datetime="meta.created_at">
+      <time class="article-date" :datetime="blok.publish_date || meta.created_at">
         {{ longDate(blok.publish_date || meta.created_at) }}
       </time>
     </div>

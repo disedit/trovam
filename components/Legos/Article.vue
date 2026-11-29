@@ -9,6 +9,7 @@ const props = defineProps({
 
 const { tr } = useTranslated()
 const { internalLink } = useLinks()
+const { locale } = useI18n()
 const router = useRouter()
 const hTag = computed(() => `h${props.level}`)
 const { shortDate } = useDate()
@@ -22,9 +23,14 @@ function navigate(e, to) {
   }
 }
 
+/* Articles that aren't translated are only available in Catalan */
+const link = computed(() => {
+  const path = `/${props.article.full_slug}`
+  return getAvailableLocales(props.article.content).includes(locale.value) ? internalLink(path) : path
+})
+
 const post = {
   title: tr(props.article.content, 'title'),
-  slug: props.article.full_slug,
   picture: props.article.content.picture,
   date: props.article.content.publish_date || props.article.created_at,
   summary: tr(props.article.content, 'summary')
@@ -33,13 +39,13 @@ const post = {
 
 <template>
   <a
-    :href="internalLink(`/${post.slug}`)"
+    :href="link"
     class="article"
     :style="{
       '--rotate': `${rotate}deg`
     }"
     draggable="false"
-    @click="navigate($event, internalLink(`/${post.slug}`))">
+    @click="navigate($event, link)">
     <div v-if="post.picture?.filename && !noPicture" class="article-picture">
       <NuxtImg
         :src="post.picture.filename"

@@ -1,13 +1,14 @@
 <script setup>
 defineProps({ blok: Object })
 const { tr } = useTranslated()
+const { internalLink } = useLinks()
 </script>
 
 <template>
   <NuxtLink 
     v-if="blok.link.linktype === 'story'"
     :class="['cta', `color-${blok.color}`, `text-${blok.size}`]"
-    :to="blok.link.linktype === 'story' ? `/${blok.link.cached_url}` : null"
+    :to="internalLink(blok.link.cached_url)"
   >
     <ShapesGate v-if="blok.shape" :shape="blok.shape" />
     <span class="compensate">{{ tr(blok, 'label') }}</span>

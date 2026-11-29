@@ -55,16 +55,6 @@ function artistBackground(filename) {
   return { backgroundImage: `url('${imgUrl}')`, backgroundPosition: 'center', backgroundSize: 'cover' }
 }
 
-/* Prefetch backgrounds */
-useHead({
-  link: artists.value?.data?.stories?.map(artist => {
-    const background = artist.content?.background?.filename || artist.content?.picture?.filename
-    if (!background) return
-    const imgUrl = img(sourceSize(background, '1600x0'), { width: 1500 })
-    return { rel: 'prefetch', as: 'image', href: imgUrl }
-  })
-})
-
 /* Artist list effects */
 const { random } = useUtils()
 
@@ -242,7 +232,7 @@ const positionStyles = useState(`artists-positions`, () => {
         </Transition>
       </template>
     </div>
-    <video src="/video/trovam.mp4" autoplay muted loop playsinline class="fixed mix-blend-lighten inset-0 w-full scale-150 md:scale-100 h-full object-contain z-0 opacity-50 pointer-events-none"></video>
+    <UtilsBackgroundVideo src="/video/trovam.mp4" class="fixed mix-blend-lighten inset-0 w-full scale-150 md:scale-100 h-full object-contain z-0 opacity-50 pointer-events-none" />
   </div>
 </template>
 

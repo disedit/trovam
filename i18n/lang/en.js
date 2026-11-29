@@ -10,10 +10,13 @@ export default {
     area_pro: "Pro Area",
   },
   venue: {
+    title: "Venues",
     stages: "Stages",
     address: "Address",
   },
   news: {
+    page: "Page {page}",
+    pagination: "News pages",
     title: "Updates",
     all: "More updates",
   },
@@ -44,5 +47,18 @@ export default {
     policy: "By loading the vídeo, you accept",
     youtube_policy: "Google's privacy policy",
     vimeo_policy: "Vimeo's privacy policy",
+  },
+  error: {
+    not_found: "We couldn't find this page",
+    generic: "Something went wrong",
+    home: "Home page",
+    info: "Useful information",
+  },
+  seo: {
+    home: "Fira Trovam, the Valencian Music Fair: concerts, professional programme and news.",
+    artist: "{name} at Fira Trovam {year}, the Valencian Music Fair.",
+    venue: "{name}, a Fira Trovam venue.",
+    edition: "{name}: Fira Trovam {year}, the Valencian Music Fair.",
+    page: "{name}: Fira Trovam, the Valencian Music Fair.",
   },
 };

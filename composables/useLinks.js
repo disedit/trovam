@@ -5,18 +5,15 @@ export const useLinks = () => {
     internalLink: (link) => {
       if (!link) return "";
 
-      const normalizedLink = link.startsWith("/") ? link : "/" + link;
+      // Without trailing slashes, like the canonical URLs
+      const path = `/${link}`.replace(/^\/+/, "/").replace(/(.)\/+$/, "$1");
 
-      if (
-        locale.value === "ca" ||
-        normalizedLink.startsWith(`/${locale.value}/`)
-      ) {
-        return normalizedLink;
+      // Keep links that already point to a specific language
+      if (locale.value === "ca" || /^\/(es|en)(\/|$)/.test(path)) {
+        return path;
       }
 
-      return locale.value === "es" || locale.value === "en"
-        ? `/${locale.value}${normalizedLink}`
-        : normalizedLink;
+      return `/${locale.value}${path === "/" ? "" : path}`;
     },
   };
 };

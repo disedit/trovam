@@ -1,6 +1,7 @@
 <script setup>
 const props = defineProps({ blok: Object })
 const { tr } = useTranslated()
+const { internalLink } = useLinks()
 </script>
 
 <template>
@@ -16,7 +17,7 @@ const { tr } = useTranslated()
         <div class="polaroid">
           <UtilsYoutube :video-id="blok.youtube_id" aspect="16 / 6.5" />
           <div class="flex justify-end">
-            <ElementsButton rounded color="pink" size="sm" variant="negative" :to="blok.link.cached_url">
+            <ElementsButton rounded color="pink" size="sm" variant="negative" :to="blok.link.linktype === 'story' ? internalLink(blok.link.cached_url) : blok.link.cached_url">
               <template #icon-prepend>
                 <ShapesArtists2 class="hidden md:block" />
                 <ShapesShape5 class="md:hidden" />

@@ -19,6 +19,13 @@ const socials = computed(() => {
   return profiles
 })
 
+/* Storyblok keeps an empty document in bios that aren't translated, so tr()
+   doesn't fall back to Catalan */
+const description = computed(() => {
+  const translation = tr(props.blok, 'description')
+  return richTextToText(translation).trim() ? translation : props.blok.description
+})
+
 /* Background */
 const img = useImage()
 const { sourceSize } = useSourceSize()
@@ -67,7 +74,7 @@ const year = slug[0]
           />
         </div>
         <div class="artist-text sticky top-navbar-plus self-start">
-          <UtilsRichText :content="tr(blok, 'description')" />
+          <UtilsRichText :content="description" />
         </div>
       </section>
       <section v-if="blok.youtube_id || blok.vimeo_id" class="artist-video polaroid">

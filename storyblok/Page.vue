@@ -1,5 +1,8 @@
 <script setup>
-const props = defineProps({ blok: Object })
+const props = defineProps({ blok: Object, meta: Object })
+
+const settings = useState('settings')
+const siteName = computed(() => settings.value?.data?.story?.content?.site_name)
 
 const img = useImage()
 const backgroundStyle = computed(() => {
@@ -14,6 +17,7 @@ const backgroundStyle = computed(() => {
     v-editable="blok"
     class="page"
   >
+    <h1 v-if="meta?.full_slug === 'home'" class="visually-hidden">{{ siteName }}</h1>
     <div v-if="backgroundStyle" class="background">
       <div class="background-holder">
         <div :class="['page-background' , { 'with-overlay': blok.background_overlay }]" :style="backgroundStyle" />

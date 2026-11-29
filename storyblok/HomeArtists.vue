@@ -11,13 +11,15 @@ const backgroundStyle = computed(() => {
 
 /* Fetch posts */
 const { tr } = useTranslated()
+const { internalLink } = useLinks()
 const version = useEnvironment()
 const storyblokApi = useStoryblokApi()
+const artistsPath = props.blok.path || '2026/artistes/'
 const orderedArtists = {
   by_uuids_ordered: props.blok.ordered_artists.join(',')
 }
 const autopopulate = {
-  starts_with: props.blok.path || `2026/artistes/`,
+  starts_with: artistsPath,
   sort_by: 'content.name:asc',
   filter_query: {
     hide_in_artist_lists: {
@@ -46,15 +48,6 @@ const { data: artists } = await useAsyncData(
     }
   }
 )
-
-useHead({
-  link: artists.value?.data?.stories?.map(artist => {
-    const background = artist.content?.picture?.filename
-    if (!background) return
-    const imgUrl = img(background, { width: 1500 })
-    return { rel: 'prefetch', as: 'image', href: imgUrl }
-  })
-})
 
 /* Animations */
 const { random } = useUtils()
@@ -157,7 +150,7 @@ const positionStyles = useState(`artists-positions`, () => {
       </div>
     </div>
     <div class="container padded relative z-10 -mt-[100vh]">
-      <NuxtLink :to="`/${blok.path}`" class="dim-on-hover">
+      <NuxtLink :to="internalLink(artistsPath)" class="dim-on-hover">
         <h2 :id="`title-${blok._uid}`" class="home-artists-title">
           <span class="compensate">{{ tr(blok, 'title') }}</span>
         </h2>
@@ -166,7 +159,7 @@ const positionStyles = useState(`artists-positions`, () => {
         <div class="home-artists-list">
           <NuxtLink
             v-for="artist in artists?.data?.stories" :key="artist.slug"
-            :to="`/${artist.full_slug}`"
+            :to="internalLink(artist.full_slug)"
             @mouseenter="hovering = artist"
             @mouseleave="hovering = null"
             @click="leaveCard"
@@ -180,7 +173,7 @@ const positionStyles = useState(`artists-positions`, () => {
         </div>
       </div>
       <NuxtLink
-        :to="`/${blok.path}`"
+        :to="internalLink(artistsPath)"
         class="home-artists-list md:hidden"
       >
         <span v-for="artist in artists?.data?.stories" :key="artist.slug" class="artist whitespace-nowrap">
@@ -227,7 +220,7 @@ const positionStyles = useState(`artists-positions`, () => {
     </div>
 
     <div v-html="tr(blok, 'html')" class="home-artists-html" />
-    <video src="/video/trovam.mp4" autoplay muted loop playsinline class="absolute mix-blend-lighten inset-0 w-full h-full object-contain z-0 opacity-50 pointer-events-none"></video>
+    <UtilsBackgroundVideo src="/video/trovam.mp4" class="absolute mix-blend-lighten inset-0 w-full h-full object-contain z-0 opacity-50 pointer-events-none" />
   </section>
 </template>
 

@@ -65,7 +65,7 @@ onMounted(() => {
     :aria-labelledby="`title-${blok._uid}`"
   >
     <div class="container padded relative z-10">
-      <NuxtLink :to="blok.link.cached_url" class="text-white hover:text-yellow">
+      <NuxtLink :to="internalLink(blok.link.cached_url)" class="text-white hover:text-yellow">
         <h2 :id="`title-${blok._uid}`" class="home-news-title headline" v-html="tr(blok, 'text')" />
       </NuxtLink>
     </div>
