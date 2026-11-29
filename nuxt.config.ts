@@ -48,8 +48,44 @@ export default defineNuxtConfig({
     }],
     '@vueuse/nuxt',
     '@nuxt/image',
-    '@nuxt/icon'
+    '@nuxt/icon',
+    '@nuxtjs/sitemap'
   ],
+
+  hooks: {
+    // Nuxt 4.7 still sets css.devSourcemap, which Vite 8.4 deprecates in favour
+    // of dev.sourcemap.css. Remove this hook once Nuxt uses the new option.
+    'vite:extendConfig': (config) => {
+      const enabled = config.css?.devSourcemap
+      if (enabled === undefined) return
+
+      delete config.css!.devSourcemap
+      Object.assign(config, {
+        dev: { ...config.dev, sourcemap: { js: true, css: enabled } }
+      })
+
+      // The Vue and Tailwind plugins still read the old option
+      config.plugins!.push({
+        name: 'css-sourcemap-compat',
+        configResolved: {
+          order: 'pre',
+          handler (resolved) { resolved.css.devSourcemap = enabled }
+        }
+      })
+    }
+  },
+
+  site: {
+    url: 'https://trovam.com'
+  },
+
+  sitemap: {
+    // All pages come from Storyblok
+    sources: ['/api/__sitemap__/urls'],
+    excludeAppSources: true,
+    // Keep all languages in /sitemap.xml, instead of one sitemap per language
+    sitemaps: false
+  },
 
   vite: {
     plugins: [tailwindcss()],
@@ -102,6 +138,7 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    staticRoutes: true,
     defaults: {
       nuxtLink: {
         prefetch: false

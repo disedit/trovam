@@ -8,7 +8,7 @@ const { data: artists } = await useAsyncData(
   'artists_' + props.blok._uid,
   async () => await storyblokApi.get(`cdn/stories`, {
     version,
-    excluding_fields: 'website,description,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
+    excluding_fields: 'website,description,description_es,description_en,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
     resolve_relations: 'Artist.stage',
     starts_with: props.path || `${slug[0]}/artistes/`,
     sort_by: 'content.concert_date:asc',

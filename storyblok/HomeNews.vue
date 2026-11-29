@@ -4,6 +4,7 @@ const props = defineProps({ blok: Object })
 /* Fetch background */
 const img = useImage()
 const backgroundStyle = computed(() => {
+  if (!props.blok.background_picture?.filename) return false
   const imgUrl = img(props.blok.background_picture.filename, { width: 1000 })
   return { backgroundImage: `url('${imgUrl}')` }
 })

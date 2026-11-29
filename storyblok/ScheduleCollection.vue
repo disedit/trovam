@@ -52,7 +52,7 @@ const { data: concertData } = await useAsyncData(
       ...ticketsFilter,
     },
     per_page: 100,
-    excluding_fields: 'picture,background,website,description,facebook,twitter,tiktok,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
+    excluding_fields: 'picture,background,website,description,description_es,description_en,facebook,twitter,tiktok,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
   }), {
     dedupe: 'defer',
     getCachedData: (key, nuxtApp) => {

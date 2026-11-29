@@ -4,6 +4,7 @@ const props = defineProps({ blok: Object })
 /* Fetch background */
 const img = useImage()
 const backgroundStyle = computed(() => {
+  if (!props.blok.background_picture?.filename) return false
   const imgUrl = img(props.blok.background_picture.filename, { width: 1000 })
   return { backgroundImage: `url('${imgUrl}')` }
 })
@@ -32,7 +33,7 @@ const { data: artists } = await useAsyncData(
   'artists_home',
   async () => await storyblokApi.get(`cdn/stories`, {
     version,
-    excluding_fields: 'cta_url,cta_label,website,description,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
+    excluding_fields: 'cta_url,cta_label,website,description,description_es,description_en,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
     per_page: 100,
     ...filter
   }), {

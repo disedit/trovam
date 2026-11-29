@@ -27,7 +27,7 @@ const { data: artists } = await useAsyncData(
   'artists_' + props.blok._uid,
   async () => await storyblokApi.get(`cdn/stories`, {
     version,
-    excluding_fields: 'cta_url,cta_label,website,description,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
+    excluding_fields: 'cta_url,cta_label,website,description,description_es,description_en,facebook,twitter,instagram,youtube,youtube_id,vimeo_id,spotify,bandcamp,soundcloud',
     resolve_relations: 'Artist.venue',
     per_page: 100,
     ...filter
@@ -48,10 +48,11 @@ const allowHover = ref(false)
 
 /* Background */
 const img = useImage()
+const { sourceSize } = useSourceSize()
 
 function artistBackground(filename) {
-  const imgUrl = img(filename, { width: 1500 })
-  return { backgroundImage: `url('${imgUrl}/m/1600x0')`, backgroundPosition: 'center', backgroundSize: 'cover' }
+  const imgUrl = img(sourceSize(filename, '1600x0'), { width: 1500 })
+  return { backgroundImage: `url('${imgUrl}')`, backgroundPosition: 'center', backgroundSize: 'cover' }
 }
 
 /* Prefetch backgrounds */
@@ -59,8 +60,8 @@ useHead({
   link: artists.value?.data?.stories?.map(artist => {
     const background = artist.content?.background?.filename || artist.content?.picture?.filename
     if (!background) return
-    const imgUrl = img(background, { width: 1500 })
-    return { rel: 'prefetch', as: 'image', href: imgUrl + '/m/1600x0' }
+    const imgUrl = img(sourceSize(background, '1600x0'), { width: 1500 })
+    return { rel: 'prefetch', as: 'image', href: imgUrl }
   })
 })
 
@@ -204,7 +205,7 @@ const positionStyles = useState(`artists-positions`, () => {
           >
             <UtilsNoisyPhoto
               v-if="artist.content.picture?.filename"
-              :src="artist.content.picture.filename + '/m/800x0'"
+              :src="sourceSize(artist.content.picture.filename, '800x0')"
               :alt="artist.content.picture.alt || `Foto de ${artist.content.name}`"
               class="artist-picture md:hidden!"
               sizes="100vw md:800px"
@@ -229,7 +230,7 @@ const positionStyles = useState(`artists-positions`, () => {
             <div class="artist-card-picture grayscale">
               <UtilsNoisyPhoto
                 v-if="artist.content.picture?.filename"
-                :src="artist.content.picture.filename + '/m/800x0'"
+                :src="sourceSize(artist.content.picture.filename, '800x0')"
                 :alt="`Foto de ${artist.content.name}`"
                 sizes="100vw md:800px"
               />
