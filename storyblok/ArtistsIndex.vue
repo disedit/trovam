@@ -171,7 +171,7 @@ const positionStyles = useState(`artists-positions`, () => {
 
 <template>
   <div v-editable="blok" class="artists">
-    <div class="background background-black z-1">
+    <div class="background background-black">
       <div class="background-holder">
         <template v-for="artist in artists.data.stories" :key="artist.uuid">
           <Transition name="fade">
@@ -206,7 +206,7 @@ const positionStyles = useState(`artists-positions`, () => {
               v-if="artist.content.picture?.filename"
               :src="artist.content.picture.filename + '/m/800x0'"
               :alt="artist.content.picture.alt || `Foto de ${artist.content.name}`"
-              class="artist-picture md:!hidden"
+              class="artist-picture md:hidden!"
               sizes="100vw md:800px"
             />
             <h2 class="compensate">{{ artist.content.name }}</h2>

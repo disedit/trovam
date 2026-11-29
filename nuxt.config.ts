@@ -1,3 +1,5 @@
+import tailwindcss from '@tailwindcss/vite'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: true,
@@ -30,10 +32,10 @@ export default defineNuxtConfig({
     }
   },
 
-  css: ['~/assets/scss/main.scss'],
+  // Tailwind must come first so the SCSS can override it
+  css: ['~/assets/css/tailwind.css', '~/assets/scss/main.scss'],
 
   modules: [
-    '@nuxtjs/tailwindcss',
     '@nuxtjs/i18n',
     ['@storyblok/nuxt', { accessToken: process.env.STORYBLOK_TOKEN }],
     '@vueuse/nuxt',
@@ -42,6 +44,7 @@ export default defineNuxtConfig({
   ],
 
   vite: {
+    plugins: [tailwindcss()],
     css: {
       preprocessorOptions: {
         scss: {

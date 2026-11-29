@@ -8,10 +8,10 @@ const version = useEnvironment()
 const storyblokApi = useStoryblokApi()
 
 /* Load parent */
-const parent = await useAsyncStoryblok(
+const { story: parent } = await useAsyncStoryblok(
   '/la-fira/espais',
   {
-    version
+    api: { version }
   }
 )
 
@@ -43,7 +43,7 @@ const backgroundStyle = computed(() => {
 
 <template>
   <div v-editable="blok" class="venue">
-    <div class="background z-1">
+    <div class="background">
       <div class="background-holder">
         <div class="page-background grayscale" :style="backgroundStyle" />
       </div>

@@ -123,7 +123,8 @@ onMounted(() => {
     flex-shrink: 0;
   }
 
-  &-slider {
+  // Nested to outrank SiteSlider's own .slider padding, whatever the CSS load order
+  .home-news-slider {
     position: relative;
     padding-block: 4rem;
     margin-block-start: -2rem;

@@ -141,7 +141,7 @@ const positionStyles = useState(`artists-positions`, () => {
     :style="backgroundStyle"
     :aria-labelledby="`title-${blok._uid}`"
   >
-    <div class="background background-black z-1">
+    <div class="background background-black">
       <div class="background-holder">
         <template v-for="artist in artists?.data?.stories" :key="artist.uuid">
           <Transition name="fade">

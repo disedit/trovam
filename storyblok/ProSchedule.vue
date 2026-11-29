@@ -43,7 +43,7 @@ const firstInstanceOfDate = (date, index) => {
 
 <template>
   <div v-editable="blok" class="pro-schedule">
-    <div v-if="backgroundStyle" class="background z-1">
+    <div v-if="backgroundStyle" class="background">
       <div class="background-holder">
         <div class="page-background" :style="backgroundStyle" />
       </div>

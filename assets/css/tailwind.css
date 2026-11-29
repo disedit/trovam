@@ -1,0 +1,50 @@
+@layer theme, base;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+/*
+ * Utilities are deliberately not in a cascade layer. The SCSS in this project
+ * is unlayered, and unlayered styles always beat layered ones, so a layered
+ * `mb-4` would lose to `h2 { margin: 0 }` and `hover:text-yellow` to
+ * `.text-white`. Unlayered, they compete on specificity and source order.
+ */
+@import "tailwindcss/utilities.css";
+
+@theme {
+  --color-*: initial;
+  --color-red: #e0602e;
+  --color-blue: #3f85c1;
+  --color-yellow: #fad414;
+  --color-green: #099e76;
+  --color-orange: #e17625;
+  --color-pink: #e3aaca;
+  --color-black: #000;
+  --color-white: #dfe2df;
+  --color-gray: #71717a;
+  --color-purple: #6c6cac;
+
+  --font-*: initial;
+  --font-sans: "Delight", sans-serif;
+  --font-headline: "Delight", sans-serif;
+  --font-mono: "Karben", monospace;
+
+  /* In px, to match the breakpoints in scss/_variables.scss */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /*
+   * Tailwind's --text-* variables share their names with the fluid type scale
+   * in scss/_root.scss, which overrides the sizes below. Tailwind's default
+   * line heights are ratios of its own sizes, so they are fixed here, and the
+   * other sizes are removed so only the SCSS .text-* classes define them.
+   */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+}

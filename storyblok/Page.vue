@@ -14,7 +14,7 @@ const backgroundStyle = computed(() => {
     v-editable="blok"
     class="page"
   >
-    <div v-if="backgroundStyle" class="background z-1">
+    <div v-if="backgroundStyle" class="background">
       <div class="background-holder">
         <div :class="['page-background' , { 'with-overlay': blok.background_overlay }]" :style="backgroundStyle" />
       </div>

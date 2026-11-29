@@ -34,7 +34,7 @@ const year = slug[0]
 
 <template>
   <article v-editable="blok" class="artist">
-    <div class="background background-red z-1">
+    <div class="background background-red">
       <div class="background-holder">
         <div class="page-background with-overlay" :style="backgroundStyle" />
       </div>
