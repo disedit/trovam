@@ -230,14 +230,14 @@ const positionStyles = useState(`artists-positions`, () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .home-artists {
   --illustration-width: 18vw;
   position: relative;
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
-  background-color: var(--black);
+  background-color: var(--color-black);
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -245,98 +245,9 @@ const positionStyles = useState(`artists-positions`, () => {
   justify-content: center;
   overflow: clip;
 
-  &-title {
-    display: flex;
-    font-weight: bold;
-    font-size: var(--text-base);
-    align-items: center;
-    justify-content: center;
-    gap: .25em;
-    margin-bottom: var(--spacer-4);
-    opacity: 0;
-
-    svg {
-      height: 1em;
-      color: var(--red);
-    }
-
-    span {
-      color: var(--white);
-    }
-
-    &:hover {
-      span {
-        text-decoration: underline;
-      }
-    }
-  }
-
   .container {
     padding-top: var(--navbar-safest-area);
     padding-inline: calc(var(--illustration-width) / 2);
-  }
-
-  &-list {
-    font-size: var(--text-lg);
-    font-family: var(--font-headline);
-    text-transform: uppercase;
-    line-height: 1.25;
-    text-align: center;
-
-    .artist {
-      display: inline-flex;
-      align-items: center;
-      font-size: .75em;
-      color: var(--white);
-      font-family: var(--font-mono);
-      opacity: 0;
-      color: var(--white);
-      text-shadow: rgb(0, 0, 0) 2px 0px 0px, rgb(0, 0, 0) 1.75517px 0.958851px 0px, rgb(0, 0, 0) 1.0806px 1.68294px 0px, rgb(0, 0, 0) 0.141474px 1.99499px 0px, rgb(0, 0, 0) -0.832294px 1.81859px 0px, rgb(0, 0, 0) -1.60229px 1.19694px 0px, rgb(0, 0, 0) -1.97998px 0.28224px 0px, rgb(0, 0, 0) -1.87291px -0.701566px 0px, rgb(0, 0, 0) -1.30729px -1.5136px 0px, rgb(0, 0, 0) -0.421592px -1.95506px 0px, rgb(0, 0, 0) 0.567324px -1.91785px 0px, rgb(0, 0, 0) 1.41734px -1.41108px 0px, rgb(0, 0, 0) 1.92034px -0.558831px 0px;
-
-      span {
-        transition: .25s ease;
-      }
-
-      &:not(:last-child)::after {
-        content: '';
-        display: inline-block;
-        width: .25em;
-        height: .25em;
-        min-width: .5rem;
-        min-height: .5rem;
-        border-radius: .1em;
-        border: 2px solid var(--black);
-        transition: .25s ease;
-        margin-inline: .5em;
-        background-color: var(--white);
-      }
-    }
-  }
-
-  &-info {
-    display: flex;
-    font-family: var(--font-heavy);
-    gap: var(--site-padding);
-    font-weight: bold;
-    justify-content: center;
-    font-size: var(--text-md);
-    margin-top: var(--spacer-6);
-    text-align: center;
-    line-height: 1;
-  }
-
-  &-dates {
-    max-width: 15ch;
-    opacity: 0;
-  }
-
-  &-location {
-    opacity: 0;
-
-    span {
-      display: block;
-      color: var(--red);
-    }
   }
 
   .grain {
@@ -347,6 +258,95 @@ const positionStyles = useState(`artists-positions`, () => {
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     background-attachment: fixed;
     opacity: .5;
+  }
+}
+
+.home-artists-title {
+  display: flex;
+  font-weight: bold;
+  font-size: var(--text-base);
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  margin-bottom: var(--spacer-4);
+  opacity: 0;
+
+  svg {
+    height: 1em;
+    color: var(--color-red);
+  }
+
+  span {
+    color: var(--color-white);
+  }
+
+  &:hover {
+    span {
+      text-decoration: underline;
+    }
+  }
+}
+
+.home-artists-list {
+  font-size: var(--text-lg);
+  font-family: var(--font-headline);
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+
+  .artist {
+    display: inline-flex;
+    align-items: center;
+    font-size: .75em;
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    opacity: 0;
+    color: var(--color-white);
+    text-shadow: rgb(0, 0, 0) 2px 0px 0px, rgb(0, 0, 0) 1.75517px 0.958851px 0px, rgb(0, 0, 0) 1.0806px 1.68294px 0px, rgb(0, 0, 0) 0.141474px 1.99499px 0px, rgb(0, 0, 0) -0.832294px 1.81859px 0px, rgb(0, 0, 0) -1.60229px 1.19694px 0px, rgb(0, 0, 0) -1.97998px 0.28224px 0px, rgb(0, 0, 0) -1.87291px -0.701566px 0px, rgb(0, 0, 0) -1.30729px -1.5136px 0px, rgb(0, 0, 0) -0.421592px -1.95506px 0px, rgb(0, 0, 0) 0.567324px -1.91785px 0px, rgb(0, 0, 0) 1.41734px -1.41108px 0px, rgb(0, 0, 0) 1.92034px -0.558831px 0px;
+
+    span {
+      transition: .25s ease;
+    }
+
+    &:not(:last-child)::after {
+      content: '';
+      display: inline-block;
+      width: .25em;
+      height: .25em;
+      min-width: .5rem;
+      min-height: .5rem;
+      border-radius: .1em;
+      border: 2px solid var(--color-black);
+      transition: .25s ease;
+      margin-inline: .5em;
+      background-color: var(--color-white);
+    }
+  }
+}
+
+.home-artists-info {
+  display: flex;
+  font-family: var(--font-heavy);
+  gap: var(--site-padding);
+  font-weight: bold;
+  justify-content: center;
+  font-size: var(--text-md);
+  margin-top: var(--spacer-6);
+  text-align: center;
+  line-height: 1;
+}
+
+.home-artists-dates {
+  max-width: 15ch;
+  opacity: 0;
+}
+
+.home-artists-location {
+  opacity: 0;
+
+  span {
+    display: block;
+    color: var(--color-red);
   }
 }
 
@@ -361,19 +361,19 @@ const positionStyles = useState(`artists-positions`, () => {
   rotate: var(--rotate, -3deg);
   width: var(--card-width);
   min-height: var(--card-height);
-  color: var(--black);
+  color: var(--color-black);
   font-size: var(--text-lg);
   font-family: var(--font-base);
   font-weight: bold;
   line-height: 1;
+}
 
-  &-picture {
-    background: var(--black);
+.artist-card-picture {
+  background: var(--color-black);
 
-    :deep(img) {
-      aspect-ratio: 1;
-      filter: grayscale(1) brightness(1.25);
-    }
+  & :deep(img) {
+    aspect-ratio: 1;
+    filter: grayscale(1) brightness(1.25);
   }
 }
 
@@ -381,7 +381,7 @@ const positionStyles = useState(`artists-positions`, () => {
   transition: .25s ease;
 }
 
-@include media('>=md') {
+@media (min-width: 768px) {
   .hovering {
     .artist:not(.hovering) span,
     .artist::after,
@@ -391,7 +391,7 @@ const positionStyles = useState(`artists-positions`, () => {
   }
 }
 
-@include media('>xxl') {
+@media (min-width: 1981px) {
   .home-artists-list {
     line-height: 1.1;
 
@@ -401,7 +401,7 @@ const positionStyles = useState(`artists-positions`, () => {
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .home-artists {
     background-position: left;
     background-attachment: scroll;
@@ -410,16 +410,16 @@ const positionStyles = useState(`artists-positions`, () => {
     &::before {
       display: none;
     }
+  }
 
-    &-list {
-      display: block;
-      font-size: 1.25rem;
-      line-height: 1;
-    }
+  .home-artists-list {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
 
-    &-info {
-      font-size: var(--text-sm);
-    }
+  .home-artists-info {
+    font-size: var(--text-sm);
   }
 }
 </style>

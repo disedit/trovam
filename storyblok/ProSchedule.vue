@@ -69,7 +69,7 @@ const firstInstanceOfDate = (date, index) => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .pro-schedule-events {
   display: flex;
   flex-direction: column;

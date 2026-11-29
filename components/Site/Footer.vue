@@ -35,11 +35,11 @@ const { tr } = useTranslated()
   </footer>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .footer {
   position: relative;
   background-size: cover;
-  background-color: var(--black);
+  background-color: var(--color-black);
 
   &::before {
     content: '';
@@ -50,22 +50,15 @@ const { tr } = useTranslated()
     right: 0;
     height: 150px;
     translate: 0 -150px;
-    background: linear-gradient(to bottom, rgba($black, 0), rgba($black, 1));
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
     pointer-events: none;
   }
 
-  &-sponsors {
-    display: flex;
-    flex-wrap: wrap;
-    row-gap: var(--spacer-8);
-    column-gap: var(--spacer-14);
-  }
-
   a {
-    color: var(--white);
+    color: var(--color-white);
 
     &:hover {
-      color: var(--yellow);
+      color: var(--color-yellow);
     }
   }
 
@@ -73,9 +66,16 @@ const { tr } = useTranslated()
     font-size: 1.75rem;
 
     &:hover {
-      color: var(--yellow);
+      color: var(--color-yellow);
       opacity: 1;
     }
   }
+}
+
+.footer-sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--spacer-8);
+  column-gap: var(--spacer-14);
 }
 </style>

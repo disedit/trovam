@@ -40,89 +40,85 @@ const { tr } = useTranslated()
   <LegosMoreArticles :exclude="meta.id" />
 </template>
 
-<style lang="scss" scoped>
-.article {
-  &-meta {
-    display: flex;
-    font-size: var(--text-base);
-    margin-block-start: calc(10vh + 2rem);
-    margin-block-end: var(--spacer-6);
-    gap: .25rem;
-    align-items: center;
+<style scoped>
+.article-meta {
+  display: flex;
+  font-size: var(--text-base);
+  margin-block-start: calc(10vh + 2rem);
+  margin-block-end: var(--spacer-6);
+  gap: .25rem;
+  align-items: center;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-white);
+  font-weight: bold;
+  gap: var(--spacer-2);
+  
+  svg {
+    color: var(--color-pink);
+    height: 1em;
+    width: 1em;
+    flex-shrink: 0;
   }
 
-  &-back {
-    display: inline-flex;
-    align-items: center;
-    color: var(--white);
-    font-weight: bold;
-    gap: var(--spacer-2);
-    
-    svg {
-      color: var(--pink);
-      height: 1em;
-      width: 1em;
-      flex-shrink: 0;
-    }
-
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      text-decoration-color: var(--pink);
-    }
-  }
-
-  &-date {
-    &::before {
-      content: ' / ';
-    }
-  }
-
-  &-title {
-    font-weight: bold;
-    font-size: var(--text-3xl);
-    line-height: 1;
-  }
-
-  &-summary {
-    opacity: .75;
-    font-size: var(--text-lg);
-    margin: var(--spacer-4) 0 var(--spacer-8);
-  }
-
-  &-card {
-    --card-padding: var(--site-padding);
-    background: var(--white);
-    padding: var(--card-padding);
-    font-size: var(--text-md);
-    color: var(--black);
-    display: flex;
-    flex-direction: column;
-    gap: var(--card-padding);
-    margin-block-end: var(--spacer-10);
-  }
-
-  &-picture {
-    :deep(img) {
-      width: 100%;
-    }
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--color-pink);
   }
 }
 
-@include media('<md') {
-  .article {
-    &-meta {
-      margin-block-start: 0;
-    }
+.article-date {
+  &::before {
+    content: ' / ';
+  }
+}
 
-    &-summary {
-      font-size: var(--text-md);
-    }
+.article-title {
+  font-weight: bold;
+  font-size: var(--text-3xl);
+  line-height: 1;
+}
+
+.article-summary {
+  opacity: .75;
+  font-size: var(--text-lg);
+  margin: var(--spacer-4) 0 var(--spacer-8);
+}
+
+.article-card {
+  --card-padding: var(--site-padding);
+  background: var(--color-white);
+  padding: var(--card-padding);
+  font-size: var(--text-md);
+  color: var(--color-black);
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-padding);
+  margin-block-end: var(--spacer-10);
+}
+
+.article-picture {
+  & :deep(img) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .article-meta {
+    margin-block-start: 0;
+  }
+
+  .article-summary {
+    font-size: var(--text-md);
   }
 }
 </style>
 
-<style lang="scss">
+<style>
 .article-content {
   display: flex;
   flex-direction: column;

@@ -31,7 +31,7 @@ const icons = {
   </ul>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .socials {
   gap: var(--spacer-3);
 

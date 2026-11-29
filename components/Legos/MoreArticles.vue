@@ -48,15 +48,13 @@ const { data: posts } = await useAsyncData(
   </section>
 </template>
 
-<style lang="scss" scoped>
-.news {
-  &-title {
-    font-size: var(--text-xl);
-  }
+<style scoped>
+.news-title {
+  font-size: var(--text-xl);
+}
 
-  &-card {
-    min-width: 30vw;
-  }
+.news-card {
+  min-width: 30vw;
 }
 
 .padding {

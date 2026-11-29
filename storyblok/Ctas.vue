@@ -15,9 +15,9 @@ defineProps({ blok: Object })
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .ctas.color-black {
-  color: var(--white);
+  color: var(--color-white);
 }
 
 .align-start {

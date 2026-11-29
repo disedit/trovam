@@ -27,14 +27,14 @@ const { data: speakers } = await useAsyncData(
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .speakers {
   gap: var(--site-padding);
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   grid-auto-rows: var(--speaker-picture-height, 400px) auto auto auto;
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .speakers {
     --speaker-picture-height: 300px;
   }

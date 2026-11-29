@@ -77,119 +77,117 @@ const year = slug[0]
   </article>
 </template>
 
-<style lang="scss" scoped>
-.artist {
-  &-header {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    grid-template-areas:
-      "back name"
-      "shape name";
-    font-size: var(--text-4xl);
-    margin-top: calc(4rem + 10vh);
-    grid-area: header;
-    gap: var(--site-padding);
+<style scoped>
+.artist-header {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  grid-template-areas:
+    "back name"
+    "shape name";
+  font-size: var(--text-4xl);
+  margin-top: calc(4rem + 10vh);
+  grid-area: header;
+  gap: var(--site-padding);
+}
+
+.artist-shape {
+  height: .85em;
+  color: var(--color);
+  grid-area: shape;
+  align-self: end;
+}
+
+.artist-name {
+  line-height: .9;
+  text-align: right;
+  grid-area: name;
+  align-self: end;
+
+  .compensate {
+    top: .15em;
   }
 
-  &-shape {
-    height: .85em;
-    color: var(--color);
-    grid-area: shape;
-    align-self: end;
+  &.medium {
+    font-size: 1.5em;
   }
 
-  &-name {
-    line-height: .9;
-    text-align: right;
-    grid-area: name;
-    align-self: end;
-
-    .compensate {
-      top: .15em;
-    }
-
-    &.medium {
-      font-size: 1.5em;
-    }
-
-    &.short {
-      font-size: 2em;
-    }
-
-    &.tiny {
-      font-size: 2.25em;
-    }
+  &.short {
+    font-size: 2em;
   }
 
-  &-back {
-    position: relative;
-    grid-area: back;
-    font-size: var(--text-md);
-    font-weight: bold;
-    color: var(--white);
+  &.tiny {
+    font-size: 2.25em;
+  }
+}
+
+.artist-back {
+  position: relative;
+  grid-area: back;
+  font-size: var(--text-md);
+  font-weight: bold;
+  color: var(--color-white);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+.artist-description {
+  grid-area: description;
+  flex-direction: row;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: var(--text-md);
+
+  img {
+    width: 100%;
+  }
+}
+
+.artist-info {
+  grid-area: info;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-padding);
+  justify-content: space-between;
+
+  .artist-socials {
+    --hover-color: var(--color-white);
+    margin-top: 0;
+    justify-content: space-between;
+  }
+}
+
+.artist-socials {
+  font-size: 2.5rem;
+  flex-wrap: wrap;
+  line-height: 1;
+  margin-left: -.25em;
+  margin-top: var(--card-padding);
+
+  & :deep(a) {
+    padding: .25em;
+    border-radius: 100%;
+    height: 1.75em;
+    width: 1.75em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: .25em;
-      text-decoration-thickness: 1px;
+      opacity: 1;
+      background: var(--hover-color, var(--color-white));
+      color: var(--hover-text-color, var(--color-red));
     }
   }
+}
 
-  &-description {
-    grid-area: description;
-    flex-direction: row;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    font-size: var(--text-md);
-
-    img {
-      width: 100%;
-    }
-  }
-
-  &-info {
-    grid-area: info;
-    background-color: var(--black);
-    color: var(--white);
-    display: flex;
-    flex-direction: column;
-    gap: var(--card-padding);
-    justify-content: space-between;
-
-    .artist-socials {
-      --hover-color: var(--white);
-      margin-top: 0;
-      justify-content: space-between;
-    }
-  }
-
-  &-socials {
-    font-size: 2.5rem;
-    flex-wrap: wrap;
-    line-height: 1;
-    margin-left: -.25em;
-    margin-top: var(--card-padding);
-
-    :deep(a) {
-      padding: .25em;
-      border-radius: 100%;
-      height: 1.75em;
-      width: 1.75em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      &:hover {
-        opacity: 1;
-        background: var(--hover-color, var(--white));
-        color: var(--hover-text-color, var(--red));
-      }
-    }
-  }
-
-  &-video {
-    grid-area: video;
-  }
+.artist-video {
+  grid-area: video;
 }
 
 .container {
@@ -202,21 +200,19 @@ const year = slug[0]
     "video video";
 }
 
-@include media('>lg') {
-  .artist {
-    &-description,
-    &-info,
-    &-video {
-      --card-padding: var(--spacer-6);
-    }
+@media (min-width: 1025px) {
+  .artist-description,
+  .artist-info,
+  .artist-video {
+    --card-padding: var(--spacer-6);
+  }
 
-    &-text {
-      line-height: 1.65;
-    }
+  .artist-text {
+    line-height: 1.65;
   }
 }
 
-@include media('<lg') {
+@media (max-width: 1023px) {
   .artist {
     .container {
       grid-template-columns: 1fr;
@@ -226,44 +222,41 @@ const year = slug[0]
         "description"
         "video";
     }
+  }
 
-    &-header {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "back"
-        "name";
-      font-size: var(--text-2xl);
+  .artist-header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "back"
+      "name";
+    font-size: var(--text-2xl);
+  }
+
+  .artist-name {
+    text-align: left;
+    font-size: 1.75em;
+
+    &.medium {
+      font-size: 2.25em;
     }
 
-    &-name {
-      text-align: left;
-      font-size: 1.75em;
+    &.short {
+      font-size: 2.75em;
+    }
 
-      &.medium {
-        font-size: 2.25em;
-      }
-
-      &.short {
-        font-size: 2.75em;
-      }
-
-      &.tiny {
-        font-size: 3.25em;
-      }
+    &.tiny {
+      font-size: 3.25em;
     }
   }
 }
 
-@include media('<md') {
-  .artist {
+@media (max-width: 767px) {
+  .artist-description {
+    grid-template-columns: 1fr;
+  }
 
-    &-description {
-      grid-template-columns: 1fr;
-    }
-
-    &-socials {
-      font-size: 1.75rem;
-    }
+  .artist-socials {
+    font-size: 1.75rem;
   }
 }
 </style>

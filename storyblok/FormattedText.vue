@@ -18,7 +18,7 @@ const { tr } = useTranslated()
   </div>
 </template>
 
-<style lang="scss">
+<style>
 .formatted-text {
   p:not(:last-child) {
     margin-block-end: var(--spacer-4);

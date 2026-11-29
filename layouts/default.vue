@@ -1,4 +1,7 @@
 <script setup>
+/* The nav and footer need the settings before they render */
+await useSettings()
+
 const head = useLocaleHead({
   addDirAttribute: true,
   identifierAttribute: 'id',
@@ -23,14 +26,14 @@ useHead({
   </div>
 </template>
 
-<style lang="scss">
+<style>
 .page {
   min-height: 100vh;
   min-height: 100svh;
 }
 
 .nuxt-loading-indicator {
-  background: var(--yellow);
+  background: var(--color-yellow);
   top: 0;
 }
 </style>

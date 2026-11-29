@@ -30,7 +30,7 @@ const { tr } = useTranslated()
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .home-recap {
   min-height: 100svh;
   display: flex;
@@ -47,7 +47,7 @@ const { tr } = useTranslated()
   }
 
   svg {
-    color: var(--blue);
+    color: var(--color-blue);
     height: 1em;
   }
 
@@ -58,7 +58,7 @@ const { tr } = useTranslated()
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .home-recap {
     min-height: 75svh;
   }

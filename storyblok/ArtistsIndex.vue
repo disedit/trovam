@@ -245,41 +245,41 @@ const positionStyles = useState(`artists-positions`, () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .artists {
   min-height: 100vh;
   overflow: clip;
+}
 
-  &-title {
-    display: flex;
-    gap: .5em;
-    justify-content: center;
-    align-items: center;
-    font-size: var(--text-md);
-    margin-top: calc(4rem + 10vh);
-    font-weight: 900;
+.artists-title {
+  display: flex;
+  gap: .5em;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--text-md);
+  margin-top: calc(4rem + 10vh);
+  font-weight: 900;
 
-    svg {
-      height: 1em;
-      color: var(--red);
-    }
-  }
-
-  &-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--text-2xl);
-    row-gap: .5em;
-    margin: 2rem 0 calc(5rem + 20vh);
-    font-family: var(--font-mono);
-    text-shadow: rgb(0, 0, 0) 2px 0px 0px, rgb(0, 0, 0) 1.75517px 0.958851px 0px, rgb(0, 0, 0) 1.0806px 1.68294px 0px, rgb(0, 0, 0) 0.141474px 1.99499px 0px, rgb(0, 0, 0) -0.832294px 1.81859px 0px, rgb(0, 0, 0) -1.60229px 1.19694px 0px, rgb(0, 0, 0) -1.97998px 0.28224px 0px, rgb(0, 0, 0) -1.87291px -0.701566px 0px, rgb(0, 0, 0) -1.30729px -1.5136px 0px, rgb(0, 0, 0) -0.421592px -1.95506px 0px, rgb(0, 0, 0) 0.567324px -1.91785px 0px, rgb(0, 0, 0) 1.41734px -1.41108px 0px, rgb(0, 0, 0) 1.92034px -0.558831px 0px;
+  svg {
+    height: 1em;
+    color: var(--color-red);
   }
 }
 
+.artists-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-2xl);
+  row-gap: .5em;
+  margin: 2rem 0 calc(5rem + 20vh);
+  font-family: var(--font-mono);
+  text-shadow: rgb(0, 0, 0) 2px 0px 0px, rgb(0, 0, 0) 1.75517px 0.958851px 0px, rgb(0, 0, 0) 1.0806px 1.68294px 0px, rgb(0, 0, 0) 0.141474px 1.99499px 0px, rgb(0, 0, 0) -0.832294px 1.81859px 0px, rgb(0, 0, 0) -1.60229px 1.19694px 0px, rgb(0, 0, 0) -1.97998px 0.28224px 0px, rgb(0, 0, 0) -1.87291px -0.701566px 0px, rgb(0, 0, 0) -1.30729px -1.5136px 0px, rgb(0, 0, 0) -0.421592px -1.95506px 0px, rgb(0, 0, 0) 0.567324px -1.91785px 0px, rgb(0, 0, 0) 1.41734px -1.41108px 0px, rgb(0, 0, 0) 1.92034px -0.558831px 0px;
+}
+
 .artist {
-  color: var(--white);
+  color: var(--color-white);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -297,39 +297,39 @@ const positionStyles = useState(`artists-positions`, () => {
     width: .25em;
     height: .25em;
     border-radius: .1em;
-    border: 2px solid var(--black);
+    border: 2px solid var(--color-black);
     transition: .25s ease;
     margin-inline: .5em;
-    background-color: var(--white);
+    background-color: var(--color-white);
     transform: translateY(-50%);
   }
+}
 
-  &-card {
-    --card-width: 22vw;
-    --card-height: 27vw;
-    position: fixed;
-    top: var(--top);
-    left: var(--left);
-    z-index: 20000;
-    pointer-events: none;
-    rotate: var(--rotate, -3deg);
-    width: var(--card-width);
-    min-height: var(--card-height);
-    color: var(--black);
-    font-size: var(--text-lg);
-    font-family: var(--font-base);
-    font-weight: bold;
-    line-height: 1;
+.artist-card {
+  --card-width: 22vw;
+  --card-height: 27vw;
+  position: fixed;
+  top: var(--top);
+  left: var(--left);
+  z-index: 20000;
+  pointer-events: none;
+  rotate: var(--rotate, -3deg);
+  width: var(--card-width);
+  min-height: var(--card-height);
+  color: var(--color-black);
+  font-size: var(--text-lg);
+  font-family: var(--font-base);
+  font-weight: bold;
+  line-height: 1;
+}
 
-    &-picture {
-      background: var(--black);
-      filter: saturate(1.15) grayscale(1) brightness(1.25);
+.artist-card-picture {
+  background: var(--color-black);
+  filter: saturate(1.15) grayscale(1) brightness(1.25);
 
-      :deep(img) {
-        aspect-ratio: 1;
-        filter: saturate(1.15) grayscale(1) brightness(1.25);
-      }
-    }
+  & :deep(img) {
+    aspect-ratio: 1;
+    filter: saturate(1.15) grayscale(1) brightness(1.25);
   }
 }
 
@@ -339,7 +339,7 @@ const positionStyles = useState(`artists-positions`, () => {
   }
 }
 
-@include media('>=md') {
+@media (min-width: 768px) {
   .hovering {
     .artist:not(.hovering) .compensate, .artist::after, .shape {
       opacity: .1;
@@ -347,18 +347,16 @@ const positionStyles = useState(`artists-positions`, () => {
   }
 }
 
-@include media('<md') {
-  .artists {
-    &-title {
-      margin-top: var(--spacer-8);
-    }
+@media (max-width: 767px) {
+  .artists-title {
+    margin-top: var(--spacer-8);
   }
 
   .artist {
     display: flex;
     flex-direction: column;
-    background: var(--white);
-    color: var(--black);
+    background: var(--color-white);
+    color: var(--color-black);
     width: 90%;
     padding: var(--site-padding);
     gap: var(--site-padding);
@@ -371,11 +369,11 @@ const positionStyles = useState(`artists-positions`, () => {
     &::after {
       display: none !important;
     }
+  }
 
-    &-picture {
-      :deep(img) {
-        aspect-ratio: 1;
-      }
+  .artist-picture {
+    & :deep(img) {
+      aspect-ratio: 1;
     }
   }
 }

@@ -19,7 +19,7 @@ defineProps({ blok: Object })
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .spacer {
   display: flex;
   flex-direction: column;

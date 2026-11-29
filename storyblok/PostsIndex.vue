@@ -48,7 +48,7 @@ const { data: posts } = await useAsyncData(
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .posts-index {
   .container {
     display: grid;
@@ -58,7 +58,7 @@ const { data: posts } = await useAsyncData(
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .posts-index {
     .container {
       grid-template-columns: 1fr;

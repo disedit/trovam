@@ -29,7 +29,7 @@ const backgroundStyle = computed(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .page {
   position: relative;
   background-size: cover;
@@ -41,7 +41,7 @@ const backgroundStyle = computed(() => {
 }
 
 .background-overlay {
-  background: rgba($black, .5);
+  background: rgba(0, 0, 0, .5);
   position: absolute;
   inset: 0;
   z-index: 1;

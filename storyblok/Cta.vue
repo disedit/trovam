@@ -22,7 +22,7 @@ const { tr } = useTranslated()
   </a>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .cta {
   display: flex;
   background-color: var(--color);
@@ -32,15 +32,15 @@ const { tr } = useTranslated()
   padding: .25em .75em;
   gap: .25em;
   align-items: center;
-  color: var(--black);
+  color: var(--color-black);
 
   &.color-black {
-    color: var(--white);
+    color: var(--color-white);
   }
 
   &:hover {
-    background: var(--black);
-    color: var(--white);
+    background: var(--color-black);
+    color: var(--color-white);
   }
 
   svg {

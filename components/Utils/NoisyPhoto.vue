@@ -8,7 +8,7 @@ const loaded = ref(false)
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .noisy-photo {
   display: flex;
   position: relative;

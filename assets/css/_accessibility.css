@@ -8,21 +8,22 @@
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
 
-  &:not(caption) {
-    position: absolute !important;
-  }
+.visually-hidden:not(caption),
+.visually-hidden-focusable:not(:focus):not(:focus-within):not(caption) {
+  position: absolute !important;
 }
 
 /* Focus */
 .focus-pink {
-  --focus-color: var(--pink);
+  --focus-color: var(--color-pink);
 }
 
 .focus-yellow {
-  --focus-color: var(--yellow);
+  --focus-color: var(--color-yellow);
 }
 
 .focus-black {
-  --focus-color: var(--black);
+  --focus-color: var(--color-black);
 }

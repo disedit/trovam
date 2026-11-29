@@ -33,18 +33,18 @@ defineProps({ blok: Object })
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .grid {
   grid-template-columns: var(--template-sm);
 }
 
-@include media('>=md') {
+@media (min-width: 768px) {
   .grid {
     grid-template-columns: var(--template-md);
   }
 }
 
-@include media('>=lg') {
+@media (min-width: 1024px) {
   .grid {
     grid-template-columns: var(--template-lg);
   }

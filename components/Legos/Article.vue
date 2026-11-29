@@ -62,51 +62,49 @@ const post = {
   </a>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .article {
   --card-padding: var(--spacer-4);
-  background: var(--white);
-  color: var(--black);
+  background: var(--color-white);
+  color: var(--color-black);
   transition: .25s ease;
   padding: var(--card-padding);
   display: flex;
   flex-direction: column;
   gap: var(--card-padding);
   --focus-weight: 4px;
+}
 
-  &-title {
-    font-weight: bold;
-    font-size: var(--text-lg);
-    line-height: 1;
+.article-title {
+  font-weight: bold;
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.article-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-block-start: auto;
+}
+
+.article-picture {
+  img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    max-height: 200px;
   }
+}
 
-  &-summary {
+@media (max-width: 767px) {
+  .article-title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
-    margin-block-start: auto;
-  }
-
-  &-picture {
-    img {
-      aspect-ratio: 1;
-      object-fit: cover;
-      height: 100%;
-      width: 100%;
-      max-height: 200px;
-    }
-  }
-}
-
-@include media('<md') {
-  .article {
-    &-title {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      overflow: hidden;
-    }
   }
 }
 

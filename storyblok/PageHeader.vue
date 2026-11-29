@@ -45,7 +45,7 @@ const tag = computed(() => {
   </header>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .page-header {
   position: relative;
   display: flex;
@@ -67,10 +67,10 @@ const tag = computed(() => {
 
       &:hover {
         background: var(--color);
-        color: var(--black);
+        color: var(--color-black);
 
         svg {
-          color: var(--black);
+          color: var(--color-black);
         }
       }
     }
@@ -90,7 +90,7 @@ const tag = computed(() => {
 
     .pill {
       background: var(--color);
-      color: var(--black);
+      color: var(--color-black);
 
       .icon {
         color: inherit;
@@ -112,7 +112,7 @@ const tag = computed(() => {
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .page-header {
     h1 {
       font-size: var(--text-3xl);

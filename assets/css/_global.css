@@ -6,12 +6,12 @@ html {
 
 body {
   font-family: var(--font-base);
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--color-black);
+  color: var(--color-white);
 }
 
 a {
-  color: var(--blue);
+  color: var(--color-blue);
 }
 
 p:first-child {
@@ -80,6 +80,6 @@ button {
 }
 
 *:focus-visible {
-  outline: var(--focus-weight, 2px) var(--focus-color, var(--yellow)) solid;
+  outline: var(--focus-weight, 2px) var(--focus-color, var(--color-yellow)) solid;
   outline-offset: 3px;
 }

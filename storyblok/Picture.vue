@@ -20,7 +20,7 @@ const { tr } = useTranslated()
   </figure>
 </template>
 
-<style lang="scss">
+<style>
 .picture-component {
   display: block;
 
@@ -29,7 +29,7 @@ const { tr } = useTranslated()
   }
 
   &.polaroid {
-    background: var(--white);
+    background: var(--color-white);
     padding: var(--spacer-4);
   }
 

@@ -46,10 +46,10 @@ const marqueeContent = computed(() => {
   </Component>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .home-hero {
   position: relative;
-  background: var(--black);
+  background: var(--color-black);
   min-height: 100vh;
   min-height: 100svh;
   background-size: cover;
@@ -63,11 +63,7 @@ const marqueeContent = computed(() => {
   font-family: var(--font-headline);
   padding: var(--site-padding);
   padding-block-start: var(--navbar-safest-area);
-  color: var(--white);
-
-  &-text {
-    transition: .5s ease;
-  }
+  color: var(--color-white);
 
   .container {
     margin-block: auto;
@@ -77,16 +73,9 @@ const marqueeContent = computed(() => {
 
   .arrows {
     height: 5rem;
-    color: var(--yellow);
+    color: var(--color-yellow);
     transition: .5s ease;
     animation: arrow 3s infinite;
-  }
-
-  &-marquee {
-    font-family: var(--font-heavy);
-    font-size: var(--text-md);
-    margin-inline: calc(var(--site-padding) * -1);
-    margin-top: 1rem;
   }
 
   &.scrolled {
@@ -98,11 +87,22 @@ const marqueeContent = computed(() => {
   }
 }
 
+.home-hero-text {
+  transition: .5s ease;
+}
+
+.home-hero-marquee {
+  font-family: var(--font-heavy);
+  font-size: var(--text-md);
+  margin-inline: calc(var(--site-padding) * -1);
+  margin-top: 1rem;
+}
+
 .background-filter::before {
   background-attachment: fixed;
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .home-hero,
   .background-filter::before {
     background-attachment: scroll;

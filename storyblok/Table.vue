@@ -9,7 +9,7 @@ defineProps({ blok: Object })
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .table {
   background: red;
 }

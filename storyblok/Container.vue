@@ -22,7 +22,7 @@ defineProps({ blok: Object })
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .container {
   background-color: var(--bg-color);
   color: var(--text-color);

@@ -25,6 +25,10 @@ export default defineNuxtConfig({
     }
   },
 
+  devServer: {
+    https: true
+  },
+
   runtimeConfig: {
     public: {
       baseUrl: 'https://trovam.com',
@@ -32,12 +36,16 @@ export default defineNuxtConfig({
     }
   },
 
-  // Tailwind must come first so the SCSS can override it
-  css: ['~/assets/css/tailwind.css', '~/assets/scss/main.scss'],
+  css: ['~/assets/css/main.css'],
 
   modules: [
     '@nuxtjs/i18n',
-    ['@storyblok/nuxt', { accessToken: process.env.STORYBLOK_TOKEN }],
+    ['@storyblok/nuxt', {
+      accessToken: process.env.STORYBLOK_TOKEN,
+      apiOptions: {
+        region: "eu",
+      }
+    }],
     '@vueuse/nuxt',
     '@nuxt/image',
     '@nuxt/icon'
@@ -45,17 +53,6 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: `
-            @use "@/assets/scss/_variables.scss" as *;
-            @use "@/assets/scss/_include-media.scss" as *;
-            @use "@/assets/scss/mixins" as *;
-          `
-        }
-      }
-    },
     optimizeDeps: {
       include: [
         '@storyblok/vue',

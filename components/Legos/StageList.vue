@@ -14,15 +14,15 @@ const { tr } = useTranslated()
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .stages {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacer-2);
 
   span {
-    background: var(--color, var(--pink));
-    color: var(--black);
+    background: var(--color, var(--color-pink));
+    color: var(--color-black);
     padding: .25em 1em;
     border-radius: 3rem;
     flex-shrink: 0;

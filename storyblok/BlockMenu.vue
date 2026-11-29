@@ -72,59 +72,59 @@ const menu = computed(() => {
   </nav>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .block-menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3px;
-  background: var(--black);
-  border-top: 3px solid var(--black);
-  border-bottom: 3px solid var(--black);
+  background: var(--color-black);
+  border-top: 3px solid var(--color-black);
+  border-bottom: 3px solid var(--color-black);
   overflow: clip;
+}
 
-  &-item {
+.block-menu-item {
+  position: relative;
+  display: flex;
+  background: var(--color);
+  color: var(--color-black);
+  padding: var(--spacer-3) var(--site-padding);
+  font-size: var(--text-2xl);
+  gap: .25em;
+  align-items: center;
+  transition: outline .25s ease, outline-offset .25s ease;
+  line-height: 1;
+
+  svg {
+    height: 1em;
+  }
+
+  .flair {
+    background: var(--color-black);
+    color: var(--color-white);
+    text-transform: capitalize;
+    padding: .25em .25em 0 .25em;
+    position: absolute;
+    font-size: .45em;
+    font-weight: 900;
+    font-family: var(--font-base);
+    top: 0;
+    right: 0;
+  }
+
+  &:hover,
+  &:focus {
     position: relative;
-    display: flex;
-    background: var(--color);
-    color: var(--black);
-    padding: var(--spacer-3) var(--site-padding);
-    font-size: var(--text-2xl);
-    gap: .25em;
-    align-items: center;
-    transition: outline .25s ease, outline-offset .25s ease;
-    line-height: 1;
+    z-index: 10;
+    background: var(--color-white);
 
     svg {
-      height: 1em;
-    }
-
-    .flair {
-      background: var(--black);
-      color: var(--white);
-      text-transform: capitalize;
-      padding: .25em .25em 0 .25em;
-      position: absolute;
-      font-size: .45em;
-      font-weight: 900;
-      font-family: var(--font-base);
-      top: 0;
-      right: 0;
-    }
-
-    &:hover,
-    &:focus {
-      position: relative;
-      z-index: 10;
-      background: var(--white);
-
-      svg {
-        color: var(--color);
-      }
+      color: var(--color);
     }
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .block-menu {
     grid-template-columns: 1fr;
   }

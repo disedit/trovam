@@ -22,7 +22,7 @@ const isLoaded = ref(false)
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .video-player {
   iframe {
     aspect-ratio: var(--aspect, 16/9);

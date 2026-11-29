@@ -29,67 +29,65 @@ const { tr } = useTranslated()
   </div>
 </template>
 
-<style lang="scss" scoped>
-.artist {
-  &-concert {
-    flex-grow: 1;
+<style scoped>
+.artist-concert {
+  flex-grow: 1;
 
-    .sticky {
-      display: flex;
-      flex-direction: column;
-      gap: var(--card-padding);
-      font-size: var(--text-md);
-    }
+  .sticky {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-padding);
+    font-size: var(--text-md);
+  }
+}
 
-    &-date {
-      font-size: var(--text-xl);
-      font-weight: bold;
-      display: flex;
-      gap: var(--card-padding);
-      justify-content: space-between;
-    }
+.artist-concert-date {
+  font-size: var(--text-xl);
+  font-weight: bold;
+  display: flex;
+  gap: var(--card-padding);
+  justify-content: space-between;
+}
 
-    &-stage {
-      display: block;
-      border: 3px var(--white) solid;
-      padding: .5em .5em .4em .5em;
-      border-radius: 10rem;
-      color: var(--white);
-      text-align: center;
-      transition: .25s ease;
+.artist-concert-stage {
+  display: block;
+  border: 3px var(--color-white) solid;
+  padding: .5em .5em .4em .5em;
+  border-radius: 10rem;
+  color: var(--color-white);
+  text-align: center;
+  transition: .25s ease;
 
-      &:hover {
-        background: var(--white);
-        color: var(--black);
-      }
-    }
+  &:hover {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+}
 
-    &-tickets {
-      display: flex;
-      border: 3px var(--white) solid;
-      padding: .5em 1.25em;
-      border-radius: 10rem;
-      color: var(--black);
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--spacer-2);
-      background-color: var(--white);
-      font-weight: bold;
-      transition: .25s ease;
+.artist-concert-tickets {
+  display: flex;
+  border: 3px var(--color-white) solid;
+  padding: .5em 1.25em;
+  border-radius: 10rem;
+  color: var(--color-black);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacer-2);
+  background-color: var(--color-white);
+  font-weight: bold;
+  transition: .25s ease;
 
-      &:hover {
-        background: var(--red);
-        color: var(--white);
-        border-color: var(--red);
-      }
-    }
+  &:hover {
+    background: var(--color-red);
+    color: var(--color-white);
+    border-color: var(--color-red);
+  }
+}
 
-    &-info {
-      &:deep(h3) {
-        border-bottom: 2px var(--black) solid;
-        margin-bottom: .5em;
-      }
-    }
+.artist-concert-info {
+  & :deep(h3) {
+    border-bottom: 2px var(--color-black) solid;
+    margin-bottom: .5em;
   }
 }
 </style>

@@ -17,7 +17,7 @@ const { tr } = useTranslated()
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .footer-logos {
   h3 {
     font-weight: bold;
@@ -25,20 +25,20 @@ const { tr } = useTranslated()
     line-height: 1;
     margin-block-end: var(--spacer-2);
   }
+}
 
-  &-assets {
-    display: flex;
-    gap: var(--spacer-4);
-    flex-wrap: wrap;
+.footer-logos-assets {
+  display: flex;
+  gap: var(--spacer-4);
+  flex-wrap: wrap;
 
-    img {
-      height: 2rem;
-      width: auto;
-    }
+  img {
+    height: 2rem;
+    width: auto;
   }
 }
 
-@include media('>md') {
+@media (min-width: 769px) {
   .footer-logos {
     max-width: 45%;
   }

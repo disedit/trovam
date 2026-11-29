@@ -69,76 +69,76 @@ const hasDescription = props.event.description.content[0]?.content
   </article>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .event {
   --card-padding: var(--spacer-4);
   display: grid;
   grid-template-columns: 110px 1fr;
+}
 
-  &-info {
-    display: grid;
-    color: var(--black);
-    background: var(--white);
-    padding: var(--card-padding);
-    grid-template-columns: 1fr auto;
-    gap: var(--spacer-4);
-  }
+.event-info {
+  display: grid;
+  color: var(--color-black);
+  background: var(--color-white);
+  padding: var(--card-padding);
+  grid-template-columns: 1fr auto;
+  gap: var(--spacer-4);
+}
 
-  &-time {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    background: var(--color);
-    color: var(--black);
-    padding: var(--card-padding);
-    font-size: var(--text-md);
-    font-weight: bold;
-  }
+.event-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: var(--color);
+  color: var(--color-black);
+  padding: var(--card-padding);
+  font-size: var(--text-md);
+  font-weight: bold;
+}
 
-  &-title {
-    font-size: var(--text-md);
-    font-weight: bold;
+.event-title {
+  font-size: var(--text-md);
+  font-weight: bold;
 
-    a {
-      color: var(--black);
+  a {
+    color: var(--color-black);
 
-      &:hover {
-        text-decoration: underline;
-        color: var(--color);
-      }
+    &:hover {
+      text-decoration: underline;
+      color: var(--color);
     }
   }
+}
 
-  &-description {
-    font-size: var(--text-base);
-    border-top: 2px var(--black) solid;
-    padding-top: .75rem;
-    grid-column: span 2;
-    margin-top: -.5rem;
-  }
+.event-description {
+  font-size: var(--text-base);
+  border-top: 2px var(--color-black) solid;
+  padding-top: .75rem;
+  grid-column: span 2;
+  margin-top: -.5rem;
+}
 
-  &-meta {
-    display: flex;
-    gap: var(--spacer-4);
-    align-items: center;
-    align-self: center;
-  }
+.event-meta {
+  display: flex;
+  gap: var(--spacer-4);
+  align-items: center;
+  align-self: center;
+}
 
-  &-location {
-    color: var(--black);
-    text-align: right;
-    font-family: var(--font-heavy);
-    text-transform: uppercase;
-    padding-top: .25em;
-    margin-top: -.5em;
+.event-location {
+  color: var(--color-black);
+  text-align: right;
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  padding-top: .25em;
+  margin-top: -.5em;
 
-    :deep(.stage-venue) {
-      text-transform: initial;
-      font-family: var(--font-base);
-      display: block;
-      font-weight: bold;
-      font-size: .85em;
-    }
+  & :deep(.stage-venue) {
+    text-transform: initial;
+    font-family: var(--font-base);
+    display: block;
+    font-weight: bold;
+    font-size: .85em;
   }
 }
 
@@ -149,52 +149,52 @@ a.event-location {
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .event {
     --card-padding: var(--spacer-3);
     grid-template-columns: 4.25rem 1fr;
+  }
 
-    &-title {
-      top: -0.1em;
+  .event-title {
+    top: -0.1em;
+  }
+
+  .event-time {
+    font-size: var(--text-base);
+  }
+
+  .event-info {
+    grid-template-columns: 1fr;
+  }
+
+  .event-description {
+    grid-column: 1;
+    margin-top: 0;
+    border-top-width: 1px;
+    font-size: var(--text-sm);
+  }
+
+  .event-meta {
+    flex-direction: column;
+  }
+
+  .event-location {
+    align-self: flex-start;
+    font-family: var(--font-base);
+    border-top: 1px var(--color-black) solid;
+    width: 100%;
+    text-align: left;
+    margin-top: -.5em;
+    padding-top: .75em;
+
+    &:hover {
+      background-color: transparent;
     }
+  }
 
-    &-time {
-      font-size: var(--text-base);
-    }
-
-    &-info {
-      grid-template-columns: 1fr;
-    }
-
-    &-description {
-      grid-column: 1;
-      margin-top: 0;
-      border-top-width: 1px;
-      font-size: var(--text-sm);
-    }
-
-    &-meta {
-      flex-direction: column;
-    }
-
-    &-location {
-      align-self: flex-start;
-      font-family: var(--font-base);
-      border-top: 1px var(--black) solid;
-      width: 100%;
-      text-align: left;
-      margin-top: -.5em;
-      padding-top: .75em;
-
-      &:hover {
-        background-color: transparent;
-      }
-    }
-
-    &-button {
-      width: 100%;
-      justify-content: space-between;
-    }
+  .event-button {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 </style>

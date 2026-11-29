@@ -1,14 +1,23 @@
+<script setup>
+defineProps({
+  error: { type: Object, required: true }
+})
+
+/* The nav and footer need the settings before they render */
+await useSettings()
+</script>
+
 <template>
   <div>
     <SiteNav />
     <main class="error-page">
-      <h1>Error 404</h1>
+      <h1>Error {{ error.status }}</h1>
     </main>
     <SiteFooter />
   </div>
 </template>
 
-<style lang="scss">
+<style>
 .error-page {
   min-height: 100vh;
   min-height: 100svh;

@@ -83,38 +83,9 @@ const backgroundStyle = computed(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .venue {
   position: relative;
-
-  &-card {
-    background: var(--white);
-    color: var(--black);
-    padding: var(--site-padding);
-    margin-bottom: 5rem;
-
-    h2 {
-      font-size: var(--text-xl);
-      font-weight: bold;
-      line-height: 1;
-      position: absolute;
-      top: calc(var(--spacer-4) * -1);
-      left: calc(var(--spacer-4) * -1);
-      background: var(--white);
-      padding: var(--spacer-4);
-    }
-  }
-
-  &-picture {
-    position: relative;
-    border-bottom: 1px var(--black) solid;
-
-    img {
-      width: 100%;
-      height: 380px;
-      object-fit: cover;
-    }
-  }
 
   h3 {
     font-family: var(--font-base);
@@ -123,24 +94,53 @@ const backgroundStyle = computed(() => {
   }
 
   hr {
-    border-bottom: 1px var(--black) solid;
+    border-bottom: 1px var(--color-black) solid;
   }
 
   address {
     font-style: normal;
   }
 
-  &-map {
-    border-top: 1px var(--black) solid;
-    border-bottom: 1px var(--black) solid;
-
-    :deep(iframe) {
-      width: 100%;
-    }
-  }
-
   .page-background {
     opacity: .35;
+  }
+}
+
+.venue-card {
+  background: var(--color-white);
+  color: var(--color-black);
+  padding: var(--site-padding);
+  margin-bottom: 5rem;
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: bold;
+    line-height: 1;
+    position: absolute;
+    top: calc(var(--spacer-4) * -1);
+    left: calc(var(--spacer-4) * -1);
+    background: var(--color-white);
+    padding: var(--spacer-4);
+  }
+}
+
+.venue-picture {
+  position: relative;
+  border-bottom: 1px var(--color-black) solid;
+
+  img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+  }
+}
+
+.venue-map {
+  border-top: 1px var(--color-black) solid;
+  border-bottom: 1px var(--color-black) solid;
+
+  & :deep(iframe) {
+    width: 100%;
   }
 }
 </style>

@@ -15,7 +15,7 @@ defineProps({
   </svg>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
   .cls-1 {
     fill: currentColor;
     stroke-width: 0px;

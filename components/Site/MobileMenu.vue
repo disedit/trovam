@@ -155,77 +155,75 @@ function onLeaveCancelled() {
   </div>
 </template>
 
-<style lang="scss" scoped>
-.menu {
-  &-burger {
-    position: relative;
-    z-index: 10000;
+<style scoped>
+.menu-burger {
+  position: relative;
+  z-index: 10000;
 
-    .icon {
-      height: 1em;
-      width: 1em;
-    }
+  .icon {
+    height: 1em;
+    width: 1em;
   }
+}
 
-  &-drawer {
-    position: fixed;
-    inset: 0;
-    background: rgba($black, .75);
-    z-index: 9000;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-top: var(--navbar-safe-area);
+.menu-drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .75);
+  z-index: 9000;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: var(--navbar-safe-area);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--spacer-4);
+}
+
+.menu-link {
+  display: block;
+  color: var(--color-black);
+  overflow: clip;
+  font-size: var(--text-xl);
+
+  .animate {
     display: flex;
-    justify-content: center;
-    flex-direction: column;
-    gap: var(--spacer-4);
+    background: var(--color);
+    align-items: center;
+    gap: var(--site-padding);
+    padding: .2em var(--site-padding);
+    border-bottom: 3px var(--color-black) solid;
   }
 
-  &-link {
-    display: block;
-    color: var(--black);
-    overflow: clip;
-    font-size: var(--text-xl);
+  svg {
+    height: 1.25em;
+  }
+
+  span {
+    text-transform: uppercase;
+  }
+
+  &:focus-visible {
+    outline: 0;
 
     .animate {
-      display: flex;
-      background: var(--color);
-      align-items: center;
-      gap: var(--site-padding);
-      padding: .2em var(--site-padding);
-      border-bottom: 3px var(--black) solid;
-    }
-
-    svg {
-      height: 1.25em;
+      background: var(--color-black);
+      color: var(--color);
+      box-shadow: inset 0 0 0 5px var(--color);
     }
 
     span {
-      text-transform: uppercase;
-    }
-
-    &:focus-visible {
-      outline: 0;
-
-      .animate {
-        background: var(--black);
-        color: var(--color);
-        box-shadow: inset 0 0 0 5px var(--color);
-      }
-
-      span {
-        text-decoration: underline;
-      }
+      text-decoration: underline;
     }
   }
+}
 
-  &-item:first-child .animate {
-    border-top: 3px var(--black) solid;
-  }
+.menu-item:first-child .animate {
+  border-top: 3px var(--color-black) solid;
+}
 
-  &-socials {
-    justify-content: space-evenly;
-  }
+.menu-socials {
+  justify-content: space-evenly;
 }
 
 .language-options {
@@ -236,13 +234,13 @@ function onLeaveCancelled() {
   justify-content: space-evenly;
 
   a {
-    color: var(--white);
+    color: var(--color-white);
     font-weight: bold;
     font-size: var(--text-md);
 
     &.active {
       text-decoration: underline;
-      color: var(--yellow);
+      color: var(--color-yellow);
     }
   }
 }

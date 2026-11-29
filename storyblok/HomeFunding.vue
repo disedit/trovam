@@ -25,10 +25,10 @@ const { tr } = useTranslated()
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .home-funding {
   .container {
-    border: 2px var(--white) solid;
+    border: 2px var(--color-white) solid;
 
     img {
       height: 3rem;
@@ -40,7 +40,7 @@ const { tr } = useTranslated()
     }
   }
 
-  @include media('>md') {
+  @media (min-width: 769px) {
     .grid {
       grid-template-columns: 2fr 1fr 1fr;
     }

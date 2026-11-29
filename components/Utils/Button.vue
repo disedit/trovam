@@ -26,17 +26,17 @@ const showIcon = ref(false)
   </a>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .button {
   display: flex;
   align-items: center;
   font-weight: bold;
-  background: var(--black);
+  background: var(--color-black);
   border-radius: 2em;
   padding: .25em .75em;
   font-size: var(--text-base);
-  color: var(--white);
+  color: var(--color-white);
   gap: .5em;
-  border: 2px var(--black) solid;
+  border: 2px var(--color-black) solid;
 }
 </style>

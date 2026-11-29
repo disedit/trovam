@@ -1,0 +1,103 @@
+@layer theme, base;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+/*
+ * Utilities are deliberately not in a cascade layer. The other CSS in this
+ * project is unlayered, and unlayered styles always beat layered ones, so a
+ * layered `mb-4` would lose to `h2 { margin: 0 }` and `hover:text-yellow` to
+ * `.text-white`. Unlayered, they compete on specificity and source order.
+ */
+@import "tailwindcss/utilities.css";
+
+/* Must come after Tailwind so these can override its utilities */
+@import "./_fonts.css";
+@import "./_global.css";
+@import "./_background.css";
+@import "./_accessibility.css";
+@import "./_utils.css";
+@import "./_transitions.css";
+
+/*
+ * Every theme variable is also a CSS variable, such as var(--color-red).
+ * `static` outputs all of them, including those Tailwind can't detect because
+ * their names are built at runtime, like var(--spacer-*) in Spacer.vue.
+ */
+@theme static {
+  --color-*: initial;
+  --color-red: #df5751;
+  --color-yellow: #fad414;
+  --color-green: #099e76;
+  --color-orange: #f28531;
+  --color-pink: #e3aaca;
+  --color-blue: #3f85c1;
+  --color-purple: #6c6cac;
+  --color-black: #000;
+  --color-white: #dfe2df;
+  --color-gray: #71717a;
+
+  --font-*: initial;
+  --font-sans: Delight, sans-serif;
+  --font-base: Delight, sans-serif;
+  --font-headline: Delight, sans-serif;
+  --font-heavy: Delight, sans-serif;
+  --font-mono: Karben, monospace;
+
+  /* In px, to match the media queries in the rest of the CSS */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /*
+   * Fluid type scale. It replaces Tailwind's sizes. Tailwind's default line
+   * heights are ratios of its own sizes, so they are fixed here.
+   */
+  --text-*: initial;
+  --text-sm: clamp(0.8rem, 0.08vi + 0.78rem, 0.84rem);
+  --text-sm--line-height: 1.25rem;
+  --text-base: clamp(1rem, 0.23vi + 0.94rem, 1.13rem);
+  --text-base--line-height: 1.5rem;
+  --text-md: clamp(1.25rem, 0.45vi + 1.14rem, 1.5rem);
+  --text-lg: clamp(1.56rem, 0.79vi + 1.36rem, 2rem);
+  --text-xl: clamp(1.95rem, 1.29vi + 1.63rem, 2.66rem);
+  --text-2xl: clamp(2.44rem, 2.02vi + 1.94rem, 3.55rem);
+  --text-3xl: clamp(3.05rem, 3.06vi + 2.29rem, 4.73rem);
+  --text-4xl: clamp(3.81rem, 4.54vi + 2.68rem, 6.31rem);
+  --text-5xl: clamp(4.77rem, 6.63vi + 3.11rem, 8.41rem);
+
+  --container-max-width: 2000px;
+  --navbar-safe-area: 4rem;
+  --navbar-safest-area: 8vw;
+  --spacer-1: .25rem;
+  --spacer-2: .5rem;
+  --spacer-3: .75rem;
+  --spacer-4: 1rem;
+  --spacer-5: 1.25rem;
+  --spacer-6: 1.5rem;
+  --spacer-7: 1.75rem;
+  --spacer-8: 2rem;
+  --spacer-9: 2.25rem;
+  --spacer-10: 2.5rem;
+  --spacer-11: 2.75rem;
+  --spacer-12: 3rem;
+  --spacer-14: 3.5rem;
+  --spacer-16: 4rem;
+  --spacer-20: 5rem;
+  --spacer-24: 6rem;
+  --spacer-28: 7rem;
+  --spacer-32: 8rem;
+  --spacer-40: 10rem;
+  --site-padding: var(--spacer-8);
+  --card-shadow: 0 0 30px rgba(0, 0, 0, .5);
+}
+
+/* @theme can't contain media queries */
+@media (max-width: 767px) {
+  :root {
+    --site-padding: var(--spacer-4);
+    --navbar-safest-area: 7rem;
+  }
+}

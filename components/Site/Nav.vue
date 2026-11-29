@@ -33,7 +33,7 @@ const compact = computed(() => !!route.params?.slug && !route.params?.slug[0]?.i
   </nav>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .nav {
   display: flex;
   position: fixed;
@@ -47,36 +47,13 @@ const compact = computed(() => !!route.params?.slug && !route.params?.slug[0]?.i
   font-size: var(--nav-height);
   transition: .25s ease;
 
-  &-logo {
-    position: relative;
-    z-index: 10000;
-    color: var(--white);
-    flex-shrink: 0;
-
-    svg, img {
-      display: block;
-      height: 1em;
-      width: auto;
-    }
-  }
-
-  &-langs {
-    align-self: flex-start;
-    font-size: var(--text-base);
-    z-index: 9000;
-  }
-
-  &-menu {
-    z-index: 9000;
-  }
-
   &.compact {
     --nav-height: 2.5rem;
   }
 
   &.scrolled {
     &:not(.gradient-nav) {
-      background: var(--navbar-color, var(--black));
+      background: var(--navbar-color, var(--color-black));
     }
 
     &.gradient-nav::after {
@@ -91,7 +68,7 @@ const compact = computed(() => !!route.params?.slug && !route.params?.slug[0]?.i
     top: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to bottom, rgba($black, 1), rgba($black, 0));
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
     pointer-events: none;
     z-index: 8000;
     height: 15rem;
@@ -100,7 +77,30 @@ const compact = computed(() => !!route.params?.slug && !route.params?.slug[0]?.i
   }
 }
 
-@include media('<lg') {
+.nav-logo {
+  position: relative;
+  z-index: 10000;
+  color: var(--color-white);
+  flex-shrink: 0;
+
+  svg, img {
+    display: block;
+    height: 1em;
+    width: auto;
+  }
+}
+
+.nav-langs {
+  align-self: flex-start;
+  font-size: var(--text-base);
+  z-index: 9000;
+}
+
+.nav-menu {
+  z-index: 9000;
+}
+
+@media (max-width: 1023px) {
   .nav {
     --nav-height: 2rem;
     height: 4rem;

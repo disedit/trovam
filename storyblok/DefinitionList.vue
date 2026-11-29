@@ -18,19 +18,19 @@ const list = computed(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .definition-list {
   .line {
     display: flex;
     gap: var(--spacer-2);
-    border-bottom: 1px dotted var(--black);
+    border-bottom: 1px dotted var(--color-black);
     justify-content: space-between;
     font-size: var(--text-base);
   }
 
   dt {
     font-weight: 900;
-    background: var(--bg-color, var(--white));
+    background: var(--bg-color, var(--color-white));
     margin-block-end: -.5em;
     padding-inline-end: .5em;
     align-self: flex-end;
@@ -38,7 +38,7 @@ const list = computed(() => {
 
   dd {
     text-align: right;
-    background: var(--bg-color, var(--white));
+    background: var(--bg-color, var(--color-white));
     margin-block-end: -.5em;
     padding-inline-start: .5em;
     text-wrap: balance;
@@ -46,7 +46,7 @@ const list = computed(() => {
   }
 }
 
-@include media('<sm') {
+@media (max-width: 639px) {
   .definition-list {
     .line {
       flex-direction: column;

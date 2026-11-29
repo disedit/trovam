@@ -97,7 +97,7 @@ onMounted(() => {
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .home-news {
   position: relative;
   background-size: cover;
@@ -110,20 +110,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: flex-end;
 
-  &-title {
-    font-size: var(--text-2xl);
-    margin-top: 20vh;
-    line-height: 1.1;
-  }
-
-  &-card {
-    display: flex;
-    width: var(--card-width);
-    max-width: 500px;
-    flex-shrink: 0;
-  }
-
-  // Nested to outrank SiteSlider's own .slider padding, whatever the CSS load order
+  /* Nested to outrank SiteSlider's own .slider padding, whatever the CSS load order */
   .home-news-slider {
     position: relative;
     padding-block: 4rem;
@@ -140,32 +127,45 @@ onMounted(() => {
     top: .5rem;
     left: calc(((100vw - min(100vw, var(--container-max-width))) / 2) + var(--site-padding));
     width: 8rem;
-    color: var(--yellow);
+    color: var(--color-yellow);
     pointer-events: none;
     z-index: 0;
   }
+}
 
-  &-more {
-    width: var(--card-width);
-    max-width: 500px;
-    border: 3px var(--white) solid;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    color: var(--white);
-    font-size: var(--text-lg);
-    gap: var(--spacer-5);
+.home-news-title {
+  font-size: var(--text-2xl);
+  margin-top: 20vh;
+  line-height: 1.1;
+}
 
-    &:hover {
-      text-decoration: underline;
-    }
+.home-news-card {
+  display: flex;
+  width: var(--card-width);
+  max-width: 500px;
+  flex-shrink: 0;
+}
 
-    svg {
-      height: 4em;
-      color: var(--yellow);
-    }
+.home-news-more {
+  width: var(--card-width);
+  max-width: 500px;
+  border: 3px var(--color-white) solid;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--color-white);
+  font-size: var(--text-lg);
+  gap: var(--spacer-5);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    height: 4em;
+    color: var(--color-yellow);
   }
 }
 
@@ -178,25 +178,20 @@ onMounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba($black, 0), rgba($black, 1));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
   z-index: 0;
 }
 
-@include media('<lg') {
+@media (max-width: 1023px) {
   .home-news {
     --card-width: 50vw;
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .home-news {
     --card-width: 65vw;
     background-attachment: scroll;
-
-    &-title {
-      margin-top: 10vh;
-      text-align: left;
-    }
 
     .dummy-card {
       width: 0;
@@ -207,6 +202,11 @@ onMounted(() => {
       z-index: 0;
       top: 4rem;
     }
+  }
+
+  .home-news-title {
+    margin-top: 10vh;
+    text-align: left;
   }
 
   .background-filter::before {

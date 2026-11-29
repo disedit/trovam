@@ -22,10 +22,10 @@ defineProps({
   </NuxtLink>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .button {
   background: var(--color);
-  color: var(--black);
+  color: var(--color-black);
   font-weight: bold;
   display: inline-flex;
   gap: .5em;
@@ -40,12 +40,12 @@ defineProps({
   }
 
   &:hover {
-    background: var(--white);
+    background: var(--color-white);
     color: var(--color);
   }
 
   &:active {
-    background: var(--black);
+    background: var(--color-black);
     color: var(--color);
   }
 
@@ -63,8 +63,8 @@ defineProps({
   }
 
   &.variant-negative:hover {
-    background: var(--black);
-    color: var(--white);
+    background: var(--color-black);
+    color: var(--color-white);
   }
 }
 </style>

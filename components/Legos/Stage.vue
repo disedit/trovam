@@ -26,12 +26,10 @@ const venue = computed(() => props.stage.venue[0]?.content)
   </NuxtLink>
 </template>
 
-<style lang="scss" scoped>
-.stage {
-  &-venue {
-    display: block;
-    font-weight: bold;
-    font-size: .85em;
-  }
+<style scoped>
+.stage-venue {
+  display: block;
+  font-weight: bold;
+  font-size: .85em;
 }
 </style>

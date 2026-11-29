@@ -31,10 +31,10 @@ const rotate = useState(`rotate-${props.speaker.uuid}`, () => random(-3, 3))
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .speaker {
-  background: var(--white);
-  color: var(--black);
+  background: var(--color-white);
+  color: var(--color-black);
   padding: var(--spacer-4);
   display: grid;
   grid-template-columns: 1fr;
@@ -46,34 +46,34 @@ const rotate = useState(`rotate-${props.speaker.uuid}`, () => random(-3, 3))
   &:hover {
     transform: scale(1.05) translateY(-2%) rotate(var(--rotate, -2deg)) !important;
   }
+}
 
-  &-picture {
-    display: flex;
+.speaker-picture {
+  display: flex;
 
-    img {
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-    }
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
   }
+}
 
-  &-name {
-    font-weight: bold;
-    font-size: var(--text-lg);
-  }
+.speaker-name {
+  font-weight: bold;
+  font-size: var(--text-lg);
+}
 
-  &-description,
-  &-event {
-    font-size: var(--text-base);
-  }
+.speaker-description,
+.speaker-event {
+  font-size: var(--text-base);
+}
 
-  &-event {
-    font-weight: bold;
-    color: var(--red);
+.speaker-event {
+  font-weight: bold;
+  color: var(--color-red);
 
-    &:hover {
-      text-decoration: underline;
-    }
+  &:hover {
+    text-decoration: underline;
   }
 }
 </style>

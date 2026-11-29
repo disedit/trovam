@@ -87,7 +87,7 @@ function unhover() {
   </ul>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .menu {
   flex-wrap: wrap;
   list-style: none;
@@ -97,60 +97,60 @@ function unhover() {
   column-gap: .25em;
   height: 1em;
   transition: opacity .1s ease;
+}
 
-  &-item {
-    position: relative;
-    font-size: .5em;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    margin: -.1em;
-    padding: 0;
+.menu-item {
+  position: relative;
+  font-size: .5em;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  margin: -.1em;
+  padding: 0;
 
-    &:last-child {
-      font-style: italic;
-    }
-
-    &.open {
-      z-index: calc(11000 - var(--index));
-
-      .menu-link {
-        background-color: var(--color);
-        color: var(--black);
-
-        svg {
-          color: var(--black);
-        }
-      }
-
-      .submenu {
-        visibility: visible;
-        transition-delay: 0s;
-        transform: translateY(0) scaleY(1);
-        z-index: 10001;
-      }
-    }
+  &:last-child {
+    font-style: italic;
   }
 
-  &-link {
-    display: flex;
-    gap: .15em;
-    text-decoration: none;
-    color: var(--white);
-    font-family: var(--font-headline);
-    font-size: 1.1em;
-    padding: .1em;
-    transition: outline .25s ease, outline-offset .25s ease;
+  &.open {
+    z-index: calc(11000 - var(--index));
 
-    svg {
-      color: var(--color);
-      height: .9em;
-      flex-shrink: 0;
+    .menu-link {
+      background-color: var(--color);
+      color: var(--color-black);
+
+      svg {
+        color: var(--color-black);
+      }
     }
 
-    span {
-      transform: translateY(.1em)
+    .submenu {
+      visibility: visible;
+      transition-delay: 0s;
+      transform: translateY(0) scaleY(1);
+      z-index: 10001;
     }
+  }
+}
+
+.menu-link {
+  display: flex;
+  gap: .15em;
+  text-decoration: none;
+  color: var(--color-white);
+  font-family: var(--font-headline);
+  font-size: 1.1em;
+  padding: .1em;
+  transition: outline .25s ease, outline-offset .25s ease;
+
+  svg {
+    color: var(--color);
+    height: .9em;
+    flex-shrink: 0;
+  }
+
+  span {
+    transform: translateY(.1em)
   }
 }
 
@@ -168,36 +168,36 @@ function unhover() {
   will-change: visibility, opacity, transform;
   z-index: calc(11000 - var(--index));
   min-width: 300px;
+}
 
-  &-link {
-    display: block;
-    color: var(--black);
-    text-decoration: none;
-    padding: .35em .25em;
+.submenu-link {
+  display: block;
+  color: var(--color-black);
+  text-decoration: none;
+  padding: .35em .25em;
 
-    &:hover,
-    &:focus-visible {
-      background: var(--white);
-      color: var(--black);
-    }
-
-    &:active {
-      background: var(--black);
-      color: var(--white);
-    }
+  &:hover,
+  &:focus-visible {
+    background: var(--color-white);
+    color: var(--color-black);
   }
 
-  &-item:not(:last-child) .submenu-link {
-    border-bottom: 2px var(--black) solid;
+  &:active {
+    background: var(--color-black);
+    color: var(--color-white);
   }
+}
+
+.submenu-item:not(:last-child) .submenu-link {
+  border-bottom: 2px var(--color-black) solid;
 }
 
 .color-white {
   .submenu-link {
     &:hover,
     &:focus-visible {
-      background-color: var(--black);
-      color: var(--white);
+      background-color: var(--color-black);
+      color: var(--color-white);
     }
   }
 }
@@ -206,23 +206,21 @@ function unhover() {
   .menu {
     max-width: 100%;
 
-    &-item {
-      font-size: 1.5rem;
-    }
-
     .submenu {
       top: 1.5em;
       min-width: 200px;
     }
   }
+
+  .menu-item {
+    font-size: 1.5rem;
+  }
 }
 
-@include media('<xl') {  
+@media (max-width: 1279px) {  
   .compact {
-    .menu {
-      &-item {
-        font-size: 1.2rem;
-      }
+    .menu-item {
+      font-size: 1.2rem;
     }
   }
 }

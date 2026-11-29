@@ -60,17 +60,17 @@ const rotate = useState(`venues-rotate`, () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .venue {
   display: flex;
 
   a {
     display: flex;
     flex-direction: column;
-    color: var(--black);
+    color: var(--color-black);
     gap: var(--spacer-4);
     padding: var(--spacer-4);
-    background: var(--white);
+    background: var(--color-white);
     flex-grow: 1;
     transition: .25s ease;
 
@@ -85,13 +85,13 @@ const rotate = useState(`venues-rotate`, () => {
     font-size: var(--text-lg);
     line-height: 1;
   }
+}
 
-  &-picture {
-    img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-    }
+.venue-picture {
+  img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
   }
 }
 </style>

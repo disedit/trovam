@@ -51,7 +51,7 @@ const localePath = useLocalePath()
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .newsletter {
   --input-padding: .25em .5em;
   overflow-x: clip;
@@ -69,78 +69,78 @@ const localePath = useLocalePath()
     bottom: 0;
     height: 225%;
     width: auto;
-    color: var(--red);
+    color: var(--color-red);
     flex-shrink: 0;
     position: absolute;
     z-index: -1;
   }
+}
 
-  &-header {
-    display: flex;
-    font-size: var(--text-lg);
+.newsletter-header {
+  display: flex;
+  font-size: var(--text-lg);
 
-    h2 {
-      position: relative;
-      font-size: 1.25em;
-      line-height: 1;
-      text-wrap: balance;
-      z-index: 2;
-    }
-  }
-
-  &-field {
-    display: flex;
-
-    &:focus-within {
-      .newsletter-button {
-        background: var(--yellow);
-        color: var(--black);
-        outline: 2px var(--yellow) solid;
-        border-color: var(--yellow);
-      }
-    }
-  }
-
-  &-input {
-    appearance: none;
-    border: 2px var(--white) solid;
-    font-size: var(--text-xl);
-    background: transparent;
-    border-radius: 0;
-    padding: var(--input-padding);
-    flex-grow: 1;
-
-    &::placeholder {
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    &:focus-visible {
-      outline-offset: 0;
-      outline-width: 2px;
-      border-color: var(--yellow);
-    }
-  }
-
-  &-button {
-    appearance: none;
-    font-weight: bold;
-    font-size: var(--text-xl);
-    border: 2px var(--white) solid;
-    padding: var(--input-padding);
-    border-radius: 0;
-    border-left: 0;
-    cursor: pointer;
+  h2 {
+    position: relative;
+    font-size: 1.25em;
     line-height: 1;
-    flex-shrink: 0;
+    text-wrap: balance;
+    z-index: 2;
+  }
+}
 
-    &:hover {
-      background: var(--white);
-      color: var(--black);
+.newsletter-field {
+  display: flex;
+
+  &:focus-within {
+    .newsletter-button {
+      background: var(--color-yellow);
+      color: var(--color-black);
+      outline: 2px var(--color-yellow) solid;
+      border-color: var(--color-yellow);
     }
   }
 }
 
-@include media('<xl') {
+.newsletter-input {
+  appearance: none;
+  border: 2px var(--color-white) solid;
+  font-size: var(--text-xl);
+  background: transparent;
+  border-radius: 0;
+  padding: var(--input-padding);
+  flex-grow: 1;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+    outline-width: 2px;
+    border-color: var(--color-yellow);
+  }
+}
+
+.newsletter-button {
+  appearance: none;
+  font-weight: bold;
+  font-size: var(--text-xl);
+  border: 2px var(--color-white) solid;
+  padding: var(--input-padding);
+  border-radius: 0;
+  border-left: 0;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+}
+
+@media (max-width: 1279px) {
   .newsletter {
     .container {
       grid-template-columns: 1fr;
@@ -148,20 +148,21 @@ const localePath = useLocalePath()
   }
 }
 
-@include media('<md') {
+@media (max-width: 767px) {
   .newsletter {
-    &-input,
-    &-button {
-      font-size: var(--text-lg);
-    }
-
-    &-input {
-      width: 100%;
-    }
 
     .icon {
       translate: 0 -.1em;
     }
+  }
+
+  .newsletter-input,
+  .newsletter-button {
+    font-size: var(--text-lg);
+  }
+
+  .newsletter-input {
+    width: 100%;
   }
 }
 </style>

@@ -33,7 +33,7 @@ const rotate = useState(`rotate-${props.blok.id}`, () => random(-3, 3))
   </Component>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .info-card {
   background-color: var(--bg-color);
   color: var(--text-color);
@@ -55,7 +55,7 @@ const rotate = useState(`rotate-${props.blok.id}`, () => random(-3, 3))
 
   &.bg-color-white,
   &.bg-color-yellow {
-    --focus-color: var(--black);
+    --focus-color: var(--color-black);
   }
 }
 </style>

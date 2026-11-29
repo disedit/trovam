@@ -15,7 +15,7 @@ defineProps({ blok: Object })
   </article>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .card {
   background-color: var(--bg-color);
   color: var(--text-color);

@@ -26,7 +26,7 @@ const localePath = useLocalePath()
   </main>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .newsletter {
   background-image: url(~/assets/images/bg-1.jpg);
   background-size: cover;

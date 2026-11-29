@@ -8,13 +8,11 @@ const { locale } = useI18n()
 const { tr } = useTranslated() 
 const { slug } = useRoute().params
 const version = useEnvironment()
-const { story } = await useAsyncStoryblok(
+const story = await useStory(
   slug && slug.length > 0 ? slug.join('/') : 'home',
   {
-    api: {
-      version,
-      resolve_relations: 'Artist.stage,Stage.venue,Artist.extra_concerts'
-    }
+    version,
+    resolve_relations: 'Artist.stage,Stage.venue,Artist.extra_concerts'
   }
 )
 const page = story?.value?.content
