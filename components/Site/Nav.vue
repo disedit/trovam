@@ -23,7 +23,7 @@ const compact = computed(() => !!route.params?.slug && !route.params?.slug[0]?.i
         {{ $t('nav.area_pro') }}
       </a>
     </div>-->
-    <SiteLanguage class="nav-langs hidden lg:flex" />
+    <SiteLanguage class="ms-auto nav-langs hidden lg:flex" />
     <SiteMobileMenu
       v-if="settings?.data"
       class="nav-mobile lg:hidden ms-auto"
